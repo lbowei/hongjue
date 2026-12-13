@@ -1,0 +1,9 @@
+.git
+.agents
+designs
+docs
+AGENTS.md
+README.md
+.nojekyll
+.assetsignore
+wrangler.jsonc

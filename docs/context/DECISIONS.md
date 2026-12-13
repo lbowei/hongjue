@@ -102,9 +102,9 @@
 - **背景**：直接向北美服装买手与采购总监发送 `lbowei.github.io/hongjue` 链接与个人邮箱容易降低专业可信度。通过 Verisign RDAP/WHOIS 对比 `hjdenim.com` 与 `hongjuedenim.com` 等 48 个候选 `.com` 域名后，结合英语母语者口头拼写、名片/邮箱观感及站点 `HJ` Logo 一致性进行选型。
 - **决策**：
   1. 选定并在 Cloudflare Registrar 购入 **`hjdenim.com`** 作为对外正式主域名（`hongjuedenim.com` 留作后续可选品牌保护重定向域名）；
-  2. 采用“先上线当前版本、边改版边自动部署”的节奏，优先将 `lbowei/hongjue` 通过 Cloudflare Pages 绑定至 `hjdenim.com` / `www.hjdenim.com`（与既有 GitHub Pages 并存或逐步切换，支持未来按需改为私有仓库与全美 CDN 加速）；
-  3. 同步在代码库补齐 `https://hjdenim.com/` 的 `canonical`、Open Graph / Twitter Card 标签、`robots.txt`（屏蔽 `/designs/`、`/docs/`、`/.agents/` 索引）与 `sitemap.xml`；
+  2. 采用“先上线当前版本、边改版边自动部署”的节奏，通过 **Cloudflare Workers Static Assets**（`hongjue` Worker 连接 `lbowei/hongjue` `main` 分支）将站点发布至 **`https://hjdenim.com`**（全美边缘 CDN + 免费无限静态流量 + 自动 HTTPS，后续也支持仓库转为 Private）；同时保留 GitHub Pages 用于内部 `/designs/` 评审；
+  3. 同步在代码库补齐 `https://hjdenim.com/` 的 `canonical`、Open Graph / Twitter Card 标签、`robots.txt`、`sitemap.xml`，以及 `wrangler.jsonc` 和 `.assetsignore`（在生产域名 `hjdenim.com` 上彻底隐藏 `.agents/`、`docs/`、`designs/`、`AGENTS.md`、`README.md` 等内部文件）；
   4. `@hjdenim.com` 企业邮箱延后至官网上线后敲定，在此之前站点暂保留原联系邮箱避免退信。
 - **理由**：`hjdenim.com` 仅 7 字母，对北美买手零拼写障碍且自带源头牛仔厂识别度；先上线官网可提前建立域名在线状态与搜索引擎收录，同时不影响 `D-006` 首页改版的持续推进。
-- **影响与关联文件**：`index.html`、`js/i18n.js`、`robots.txt`、`sitemap.xml`、`docs/context/*`。
+- **影响与关联文件**：`index.html`、`js/i18n.js`、`robots.txt`、`sitemap.xml`、`wrangler.jsonc`、`.assetsignore`、`docs/context/*`。
 

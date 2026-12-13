@@ -5,6 +5,21 @@
 
 ---
 
+## 2026-12-13 — `https://hjdenim.com` 正式上线并收敛公网发布范围
+
+- **关联变更**：新增 `wrangler.jsonc`（显式配置 Cloudflare Workers Static Assets）与 `.assetsignore`（屏蔽 `.git`、`.agents`、`designs`、`docs`、`AGENTS.md`、`README.md` 等内部文件不发布到 `hjdenim.com`）；更新 `docs/context/` 上下文文档。
+- **对话摘要与新增 Context**：
+  - 用户通过 Cloudflare 新版控制台（`Build → Compute → Workers & Pages`）成功将 `lbowei/hongjue` 部署为 Workers 静态资源站点并绑定主域名 `hjdenim.com`。
+  - 实时核验确认 `https://hjdenim.com/` 已返回 `HTTP/2 200`、HTTPS 绿锁生效，且首页标题、`canonical`、`og:image` 与 `robots.txt` / `sitemap.xml` 均正常。
+  - 核验发现两处需立即完善项：1）首次默认上传把 `.agents/`、`docs/` 等内部目录暴露到了公网路径，因此本次新增 `.assetsignore` + `wrangler.jsonc` 触发自动重部署将其隔离；2）`www.hjdenim.com` 尚未添加绑定，已提醒用户在 `Domains` 标签补充添加。
+- **新增 / 变更决策**：补充完善 `D-007`（明确采用 Cloudflare Workers Static Assets 托管与 `.assetsignore` 隔离规则）。
+- **下一步计划**：
+  1. 在 Cloudflare Worker `hongjue` 的 `Domains` 标签补充绑定 `www.hjdenim.com`；
+  2. 选定并配置 `@hjdenim.com` 企业邮箱及 DNS 认证（MX / SPF / DKIM / DMARC），更新站点联系邮箱；
+  3. 推进 `D-006` 首页简洁商务化改版，推送 `main` 即自动同步至 `hjdenim.com`。
+
+---
+
 ## 2026-12-13 — 购入独立主域名 `hjdenim.com` 并完成官网上线前域名与 SEO 适配
 
 - **关联变更**：更新 `index.html`（新增 `https://hjdenim.com/` 的 `canonical`、`og:url`、绝对路径 `og:image` 与 Twitter Card 标签，并将联系卡网站更新为 `www.hjdenim.com`）、更新 `js/i18n.js`（双语 `lbl_site` 调整为 Official Website / 官方网站）、新增 `robots.txt`（放行主站并屏蔽 `/designs/`、`/docs/`、`/.agents/` 索引）与 `sitemap.xml`；同步更新 `docs/context/` 三份上下文文档。
