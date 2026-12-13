@@ -5,6 +5,20 @@
 
 ---
 
+## 2026-12-13 — 自托管字体移除 Google Fonts 外链，确保中国大陆无阻塞访问
+
+- **关联变更**：新增 `assets/fonts/`（5 个拉丁 WOFF2 字体，合计 106.4 KB）、`css/fonts.css` 与 `_headers`（字体长期缓存）；更新 `index.html`（移除 `fonts.googleapis.com` / `fonts.gstatic.com` 外链，改为加载本地 `css/fonts.css`）与 `css/tokens.css`（补充苹方 / 宋体 / 微软雅黑系统中文回退）；同步更新 `docs/context/`。
+- **对话摘要与新增 Context**：
+  - 用户确认手机端已可正常访问正式域名 `https://hjdenim.com`，并询问该域名在国内（中国大陆）是否存在被墙或无法打开的风险。
+  - 核查结论：`hjdenim.com` 独立域名本身未被墙且免 ICP 备案，但原 `index.html` 中同步引用了 Google Fonts（`fonts.googleapis.com` / `fonts.gstatic.com`），在中国大陆直连环境下易超时导致首屏白屏转圈。
+  - 用户确认立刻优化并上传；已完成英文字体 WOFF2 本地自托管与零第三方外链改造，全站现已 100% 同域直出。
+- **新增 / 变更决策**：新增 `D-008`。
+- **下一步计划**：
+  1. 验收 Cloudflare 自动部署后 `hjdenim.com` 零外部请求且本地字体正常返回 `HTTP 200`；
+  2. 后续择机开通 `@hjdenim.com` 企业邮箱并推进 `D-006` 首页简洁商务化改版。
+
+---
+
 ## 2026-12-13 — 网站改版前全量同步（确认上传节奏、拉取远程最新代码与开启实时预览）
 
 - **关联变更**：同步拉取 `origin/main` 最新 5 笔提交（`38798ce`～`d9e41b6`，含 `designs/` 评审页、`hjdenim.com` 域名/SEO 适配及 `wrangler.jsonc` / `.assetsignore` Cloudflare Workers 配置），并更新 `docs/context/PROJECT_CONTEXT.md` 与 `docs/context/CONVERSATION_LOG.md`。

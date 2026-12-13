@@ -39,7 +39,8 @@
 - `index.html`：语义化双语单页官网与 RFQ 询盘工作台（共 9 大内容区：Hero、品牌客户矩阵、Why Hongjue、产品线与洗水研发实验室、工厂实力与设备档案、认证与专利、品牌发展历程、4 步合作流程、RFQ 询盘与联系区），已配置 `https://hjdenim.com/` 的 `canonical`、Open Graph 及 Twitter Card 标签。
 - `wrangler.jsonc` 与 `.assetsignore`：Cloudflare Workers Static Assets 静态资源部署配置，声明式绑定 `hjdenim.com` 与 `www.hjdenim.com` 自定义域，确保 `main` 分支推送自动发布官网文件，同时在公网生产站上屏蔽 `.agents/`、`docs/`、`designs/`、`AGENTS.md`、`README.md` 等内部文件。
 - `robots.txt` 与 `sitemap.xml`：面向 `https://hjdenim.com/` 的搜索引擎索引配置（已屏蔽 `/designs/`、`/docs/`、`/.agents/` 等内部目录）。
-- `css/tokens.css`：HSL 配色令牌（Raw Selvedge Indigo、Cotton Ecru、Oxidized Copper、Selvedge Red）、字体系统（Cormorant Garamond / Plus Jakarta Sans / IBM Plex Mono + Noto Serif/Sans SC）以及 `@media print` 美标 Letter 尺寸 PDF 能力手册打印样式。
+- `css/fonts.css` 与 `assets/fonts/`（5 个 WOFF2，合计 ~106 KB）：自托管英文字体（Cormorant Garamond、Plus Jakarta Sans、IBM Plex Mono），彻底移除 Google Fonts 外部请求，确保中国大陆与北美均可无阻塞极速加载。
+- `css/tokens.css`：HSL 配色令牌（Raw Selvedge Indigo、Cotton Ecru、Oxidized Copper、Selvedge Red）、字体系统（自托管英文 WOFF2 + 苹方/宋体/微软雅黑原生中文回退）以及 `@media print` 美标 Letter 尺寸 PDF 能力手册打印样式。
 - `css/base.css`：基础排版、栅格布局、斜纹（twill）纹理表面与动效规则。
 - `css/components.css`：页面交互组件、设备表格、Tab、筛选器、RFQ 表单与 Lightbox 样式。
 - `js/i18n.js`：完整英/中双语词典（`window.HONGJUE_I18N`）与结构化业务数据（`window.HONGJUE_DYNAMIC`：5 类洗水/功能面料、209 台缝制设备与 22+ 制版/裁床/质检设备清单、交期与产线估算映射）。

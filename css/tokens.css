@@ -42,9 +42,9 @@
   --success-100: hsl(150, 38%, 93%);
   --error-600: hsl(4, 65%, 45%);
 
-  /* Typography */
-  --font-display: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Typography (Self-hosted Latin WOFF2 + native CJK system fallbacks) */
+  --font-display: 'Cormorant Garamond', 'Songti SC', 'Noto Serif SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid Type Scale */

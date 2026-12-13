@@ -16,6 +16,7 @@
 | D-005 | 2026-12-13 | 建立 GitHub 上传前自动总结项目 Context 与决策的强约束机制 | Accepted |
 | D-006 | 2026-12-13 | 首页改版走“简洁为主 + 商务感”方向，详细内容迁移二级页面 | Accepted（具体视觉方向待选） |
 | D-007 | 2026-12-13 | 启用独立 `.com` 主域名 `hjdenim.com`（Cloudflare Registrar），先上线再持续迭代 | Accepted |
+| D-008 | 2026-12-13 | 自托管英文字体 WOFF2 并移除 Google Fonts 外链，保障中国大陆无阻塞访问 | Accepted |
 
 ---
 
@@ -107,4 +108,19 @@
   4. `@hjdenim.com` 企业邮箱延后至官网上线后敲定，在此之前站点暂保留原联系邮箱避免退信。
 - **理由**：`hjdenim.com` 仅 7 字母，对北美买手零拼写障碍且自带源头牛仔厂识别度；先上线官网可提前建立域名在线状态与搜索引擎收录，同时不影响 `D-006` 首页改版的持续推进。
 - **影响与关联文件**：`index.html`、`js/i18n.js`、`robots.txt`、`sitemap.xml`、`wrangler.jsonc`、`.assetsignore`、`docs/context/*`。
+
+---
+
+## D-008: 自托管英文字体 WOFF2 并移除 Google Fonts 外链，保障中国大陆无阻塞访问
+
+- **日期**：2026-12-13
+- **状态**：Accepted
+- **背景**：用户要求确保正式官网 `https://hjdenim.com` 在中国大陆无需代理也可顺畅访问。审计页面外链发现，`index.html` 头部同步加载了 `fonts.googleapis.com` 与 `fonts.gstatic.com`，在中国大陆直连环境下易超时阻塞首屏渲染。
+- **决策**：
+  1. 将官网使用的三款开源字体（`Cormorant Garamond`、`Plus Jakarta Sans`、`IBM Plex Mono`，SIL OFL 1.1）的拉丁子集 WOFF2（5 个文件，合计 106.4 KB）下载存放至 `assets/fonts/`，通过同域 `css/fonts.css` 加载并开启 `font-display: swap`；
+  2. 中文界面不再请求远程 CJK 字体，改用 `css/tokens.css` 中的原生系统字体回退栈（`PingFang SC` / `Hiragino Sans GB` / `Microsoft YaHei` / `Songti SC` / `STSong`）；
+  3. 彻底移除 `index.html` 中的 `fonts.googleapis.com` 与 `fonts.gstatic.com` 标签，使站点达到 100% 零第三方外部依赖。
+- **理由**：在不改变北美买手端视觉排版的前提下，消除中国大陆访问时的白屏超时风险，并减少跨域名 TLS 握手耗时。
+- **影响与关联文件**：`assets/fonts/*`、`css/fonts.css`、`css/tokens.css`、`index.html`、`docs/context/*`。
+
 
