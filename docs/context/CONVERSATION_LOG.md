@@ -5,6 +5,20 @@
 
 ---
 
+## 2026-12-13 — 首页简洁化改版：两轮设计方向评审页上线
+
+- **关联变更**：新增 `designs/index.html` 与 `designs/design-a.jpg` ~ `design-f.jpg`（6 张首页设计概念图），线上地址 `https://lbowei.github.io/hongjue/designs/`。
+- **对话摘要与新增 Context**：
+  - 用户开始对上线站点提意见：第 1 条为“页面太杂乱，品牌合作应以简洁为主，请给几版设计方案选择”。
+  - 第一轮提供 A 极简奢华 / B 深靛电影感 / C 清爽商务；用户回复喜欢**商务感**，但对 C 不满意，要求再出几版；并确认详细内容做成二级页面（如 `/factory`），首页保留入口。
+  - 第二轮提供 D 国际大厂风 / E 瑞士网格风 / F 温暖高级风。
+  - 用户反馈在会话中看不到图片（云端环境暂停时 Artifact 无法读取），因此将设计稿发布到 GitHub Pages 评审页。
+  - 设计图中的照片、数字、品牌名与客户评价均为 AI 生成示意，正式版须替换为真实素材与核实数据。
+- **新增 / 变更决策**：新增 `D-006`。
+- **下一步计划**：等待用户选定方向（或组合）及后续第 2、3… 条意见；随后重建首页与 `/factory` 二级页，完成桌面/移动端 QA 后推送上线。
+
+---
+
 ## 2026-12-13 — 建立 GitHub 上传前自动总结 Context 与决策的工作流
 
 - **关联变更**：新增 `docs/context/` 三份基线文档（`PROJECT_CONTEXT.md`、`DECISIONS.md`、`CONVERSATION_LOG.md`）、`AGENTS.md`、`.agents/skills/github-context-sync/`、`.agents/hooks.json` 与校验脚本（`pre-github-push.py`、`session-start.py`），并更新 `README.md` 目录说明与注册账户级备份 Skill。

@@ -14,6 +14,7 @@
 | D-003 | 2026-12-13 | 品牌视觉定位与无后端 RFQ 询盘方案 | Accepted |
 | D-004 | 2026-12-13 | 使用 GitHub Pages（`main` 分支 + `.nojekyll`）静态部署 | Accepted |
 | D-005 | 2026-12-13 | 建立 GitHub 上传前自动总结项目 Context 与决策的强约束机制 | Accepted |
+| D-006 | 2026-12-13 | 首页改版走“简洁为主 + 商务感”方向，详细内容迁移二级页面 | Accepted（具体视觉方向待选） |
 
 ---
 
@@ -75,3 +76,18 @@
   3. **强约束防遗漏体系**：组合配置 `AGENTS.md`（仓库级常驻规则）+ `.agents/skills/github-context-sync/SKILL.md`（标准同步流程）+ `.agents/hooks.json`（`SessionStart` 启动加载提醒 + `PreToolUse` 拦截未更新 `docs/context/CONVERSATION_LOG.md` 的 `git push`，支持 `SKIP_CONTEXT_SYNC=1` 紧急跳过）+ Antigravity 账户级项目 Skill 备份（`hongjue-github-context-sync`）。
 - **理由**：将规则与 Hook 随仓库版本化管理，确保每次新开云端/本地会话都自动生效，不依赖人工记忆；三文件分层兼顾“快速读懂现状”与“完整追溯历史决策”。
 - **影响与关联文件**：`docs/context/*`、`AGENTS.md`、`.agents/hooks.json`、`.agents/hooks/*`、`.agents/skills/github-context-sync/*`。
+
+---
+
+## D-006: 首页改版走“简洁为主 + 商务感”方向，详细内容迁移二级页面
+
+- **日期**：2026-12-13
+- **状态**：Accepted（具体视觉方向 D / E / F 待用户选定）
+- **背景**：用户审阅首版上线站点后反馈页面“太杂乱”，认为与品牌合作应以简洁为主，现版不够吸引人；希望先看多版设计方案再选择。
+- **决策**：
+  1. 首页大幅精简为约 6–7 个版块（Hero 大图 → 核心数字 → 产品 → 合作品牌背书 → 资质 → 联系 CTA）；
+  2. 设备清单、洗水实验室、RFQ 估算器等密集信息迁移到二级页面（如 `/factory`），首页保留入口；
+  3. 视觉方向偏“商务感”。第一轮 A/B/C 中 C（清爽商务）方向对但用户不满意细节；第二轮出 D 国际大厂风 / E 瑞士网格风 / F 温暖高级风；
+  4. 设计稿通过线上评审页 `designs/index.html`（`noindex`）交付，因为云端会话环境暂停时，用户无法打开会话内的图片 Artifact。
+- **理由**：B2B 采购决策者时间有限，首屏需快速传达“规模 + 背书 + 可靠”；GitHub Pages 链接任何时候都可访问。
+- **影响与关联文件**：`designs/*`（新增）；后续将重构 `index.html`、`css/*`、`js/*`。部分取代 `D-003` 中“首页集中展示设备档案与 RFQ 估算器”的信息架构。
