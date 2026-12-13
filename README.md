@@ -46,3 +46,6 @@ Because this project uses pure HTML5, CSS, and Vanilla JS (no build step require
 - `js/main.js` — Filters, wash lab, factory tabs, lightbox & live lead-time estimator
 - `assets/editorial/` — Studio editorial denim photography
 - `assets/factory/` — Authentic cropped Guangzhou factory photos & official certificates
+- `docs/context/` — Project context, cumulative decision log (`DECISIONS.md`) & conversation summaries (`CONVERSATION_LOG.md`)
+- `AGENTS.md` & `.agents/` — Agent rules, GitHub context-sync skill & pre-push guard hooks
+

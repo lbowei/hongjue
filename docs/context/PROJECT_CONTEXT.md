@@ -1,0 +1,79 @@
+# Hongjue 项目全景上下文（Project Context）
+
+> **用途说明**：本文档是 `lbowei/hongjue` 仓库的**单一最新事实源（Living Single Source of Truth）**，记录项目从启动至今的核心目标、架构、现状、约束与待办事项。每次向 GitHub 上传（`git push`）前必须同步更新本文档，确保任何新开启的对话都能第一时间掌握完整上下文。
+>
+> **最后更新**：2026-12-13
+> **说明**：2026-12-13 首版基线基于仓库已有代码与 Git 提交记录（`b292ae0`、`76c8cce`）以及当日配置对话整理；如有更早独立对话中未写入代码的业务背景，可随时补充到本文档和 `DECISIONS.md`。
+
+---
+
+## 1. 项目定位与业务目标
+
+- **服务主体**：广东宏爵纺织服饰有限公司（Guangdong Hongjue Textile & Apparel Co., Ltd.），始于 1995 年，生产研发总部位于中国广州增城新塘（世界牛仔之都）。
+- **核心目标**：打造面向**北美 / 美国服装品牌创始人、采购总监与买手团队**的直接 B2B OEM/ODM 牛仔及梭织服装制造展示与询盘官网。
+- **核心价值主张**：
+  - **产能与历史背书**：30+ 年专业牛仔制造经验，200,000+ 件/月稳定产能，曾服务 Inditex、Mango、Lee、Dickies、Only、Vero Moda、UR、海澜之家、Shein 等国内外品牌。
+  - **柔性快反与研发实力**：支持 300 件/款起灵活试单、48 小时至 7 天快反打样；16 人专职牛仔研发团队，每周上新 50–60 款牛仔与 30–40 款梭织新品。
+  - **专利与合规背书**：BSCI（SGS 审核）、ISO 9001、国家高新技术企业（`GR202144003683`）、9 项 CNIPA 功能性面料实用新型专利（冰丝凉感、玻尿酸/胶原蛋白亲肤、三防抗污、气凝胶保暖）、合作环保洗水与 3,500 吨/日污水处理。
+  - **多产地弹性**：广州新塘旗舰基地（10,000+ m² 厂房）+ 孟加拉、柬埔寨技术合资厂协同，兼顾高工艺快反与美线关税敏感大货。
+
+---
+
+## 2. 仓库与线上部署状态
+
+| 项目 | 当前状态 |
+| :--- | :--- |
+| GitHub 仓库 | `lbowei/hongjue`（**Public**，默认分支 `main`） |
+| 线上站点 | `https://lbowei.github.io/hongjue/`（GitHub Pages，`main` 分支根目录 `/` 直接发布，已强制 HTTPS） |
+| 构建方式 | 无构建步骤（Zero-build），已添加 `.nojekyll` 禁用 Jekyll 处理 |
+| 自定义域名 | 暂未配置（`cname: null`） |
+
+---
+
+## 3. 技术架构与核心模块
+
+项目采用**零依赖纯静态前端架构（HTML5 + CSS3 + Vanilla JS）**，无需 Node/打包器即可在 GitHub Pages / Vercel / Cloudflare Pages / Netlify 直接托管。
+
+### 目录结构
+- `index.html`：语义化双语单页官网与 RFQ 询盘工作台（共 9 大内容区：Hero、品牌客户矩阵、Why Hongjue、产品线与洗水研发实验室、工厂实力与设备档案、认证与专利、品牌发展历程、4 步合作流程、RFQ 询盘与联系区）。
+- `css/tokens.css`：HSL 配色令牌（Raw Selvedge Indigo、Cotton Ecru、Oxidized Copper、Selvedge Red）、字体系统（Cormorant Garamond / Plus Jakarta Sans / IBM Plex Mono + Noto Serif/Sans SC）以及 `@media print` 美标 Letter 尺寸 PDF 能力手册打印样式。
+- `css/base.css`：基础排版、栅格布局、斜纹（twill）纹理表面与动效规则。
+- `css/components.css`：页面交互组件、设备表格、Tab、筛选器、RFQ 表单与 Lightbox 样式。
+- `js/i18n.js`：完整英/中双语词典（`window.HONGJUE_I18N`）与结构化业务数据（`window.HONGJUE_DYNAMIC`：5 类洗水/功能面料、209 台缝制设备与 22+ 制版/裁床/质检设备清单、交期与产线估算映射）。
+- `js/main.js`：全部客户端交互逻辑：
+  1. 双语切换引擎（默认 `EN`，支持 `?lang=zh` URL 参数与 `localStorage` 记忆）；
+  2. 吸顶导航与移动端抽屉菜单；
+  3. 产品品类筛选与“一键带入询盘”联动；
+  4. 洗水与功能面料实验室 Tab 切换；
+  5. 工厂档案 Tab（产能 / 设备清单 / 6 阶段质检）；
+  6. 工厂实景照与资质证书 Lightbox 大图查看（支持键盘导航）；
+  7. RFQ 实时交期/产线估算器、结构化 Sourcing Brief 生成、一键复制、`mailto:` 邮件唤起、可选 `formEndpoint` Webhook 提交、以及一键打印/保存 PDF 能力手册；
+  8. `IntersectionObserver` 滚动渐显动画。
+- `assets/editorial/`（5 张）与 `assets/factory/`（15 张）：形象大片、广州厂区实景、展厅、裁床/缝制/质检实拍及官方资质证书图。
+- `docs/context/`：项目上下文全景、决策日志与对话上传摘要（本目录）。
+- `AGENTS.md` 与 `.agents/`：Agent 协作规则、GitHub Context 同步 Skill 及 Antigravity 生命周期 Hook。
+
+---
+
+## 4. 关键约束与红线
+
+### Public 仓库隐私与脱敏规则（强约束）
+因为 `lbowei/hongjue` 当前为 **Public** 仓库，且 GitHub Pages 直接发布 `main` 分支（并带有 `.nojekyll`），**仓库内所有文件（包括 `docs/context/`）均对互联网公开可读**。在更新任何上下文和决策文档时，**严禁写入**：
+1. 任何 API Key、Token、Webhook 密钥、密码或认证凭据；
+2. 未计划对外公开的个人手机号、私人微信、个人邮箱或家庭/个人隐私信息；
+3. 商业机密底价、内部成本结构、利润率、未公开客户具体报价单或保密合同条款；
+4. 用户在对话中明确要求仅内部讨论、不公开的敏感备注。
+
+涉及上述信息时，应只记录**脱敏后的高层次决策结论**（例如“已配置表单 Webhook 接收询盘”，而非写入真实私密端点或内部报价数字）。
+
+### 文档与协作约定
+- **语言**：`docs/context/` 文档以**中文为主**，代码、路径、标识符及专业术语保留英文；面向美国买手的网站正文保持默认 **EN** + **中文**双语切换。
+- **上传前同步**：每次 `git push` 到 GitHub 前，必须先总结最近对话与新增决策并同步到 `docs/context/`，详见 [`AGENTS.md`](../../AGENTS.md) 与 [`.agents/skills/github-context-sync/SKILL.md`](../../.agents/skills/github-context-sync/SKILL.md)。
+
+---
+
+## 5. 当前状态与待办事项（Open TODOs）
+
+- [ ] **确认并配置对外联系信息**：检查 `js/main.js` 中 `SOURCING_CONFIG`（当前 `email` 为 `'sales@u1958.com'`，`whatsapp` 与 `formEndpoint` 均为空），决定最终使用的海外业务邮箱、WhatsApp 以及是否接入 Formspree / Basin 表单 Webhook。
+- [ ] **补充早期历史背景（如有）**：如在 2026-12-13 建站前有其他独立对话中的业务定位、目标客户清单或阶段规划，后续可补充至本文件和 `DECISIONS.md`。
+- [ ] **上线前业务与体验验收**：检查美国买手视角下的文案、图片加载速度、移动端显示效果与 PDF 打印输出效果；评估是否绑定自定义域名及配置 SEO / Open Graph 标签。

@@ -1,0 +1,77 @@
+# 项目决策日志（Decision Log）
+
+> **用途说明**：按编号累计记录 `lbowei/hongjue` 从项目启动至今的所有重要产品、设计、技术、部署与协作流程决策。
+> **维护原则**：只追加、不删除历史记录。若后续推翻或调整某项决策，请在原条目中将状态改为 `Superseded by D-XXX`，并新增一条新编号决策说明变更原因。所有内容需遵守 `PROJECT_CONTEXT.md` 中的 Public 仓库脱敏规则。
+
+---
+
+## 决策索引
+
+| 编号 | 日期 | 决策主题 | 状态 |
+| :--- | :--- | :--- | :--- |
+| D-001 | 2026-12-13 | 采用零依赖纯静态 HTML/CSS/Vanilla JS 架构 | Accepted |
+| D-002 | 2026-12-13 | 网站默认使用美式英语（EN）并提供中英双语切换 | Accepted |
+| D-003 | 2026-12-13 | 品牌视觉定位与无后端 RFQ 询盘方案 | Accepted |
+| D-004 | 2026-12-13 | 使用 GitHub Pages（`main` 分支 + `.nojekyll`）静态部署 | Accepted |
+| D-005 | 2026-12-13 | 建立 GitHub 上传前自动总结项目 Context 与决策的强约束机制 | Accepted |
+
+---
+
+## D-001: 采用零依赖纯静态 HTML/CSS/Vanilla JS 架构
+
+- **日期**：2026-12-13（基于初始提交 `b292ae0` 基线还原）
+- **状态**：Accepted
+- **背景**：项目核心目标是快速上线一个面向美国 B2B 买手的高品质牛仔制造厂展示与询盘网站，不需要复杂的用户登录体系或后端数据库。
+- **决策**：采用纯原生 HTML5 + CSS3（模块化 `tokens.css` / `base.css` / `components.css`）+ Vanilla JS（`i18n.js` / `main.js`），不引入前端框架或打包构建工具。
+- **理由**：零构建成本、部署极简（任何静态托管 2 分钟即可上线）、页面加载快、长期维护稳定，无第三方依赖升级负担。
+- **影响与关联文件**：`index.html`、`css/*`、`js/*`、`README.md`。
+
+---
+
+## D-002: 网站默认使用美式英语（EN）并提供中英双语切换
+
+- **日期**：2026-12-13（基于初始提交 `b292ae0` 基线还原）
+- **状态**：Accepted
+- **背景**：目标客户以美国/北美服装品牌采购与买手为主，但国内团队、工厂方或中文合作方也需要浏览和演示网站。
+- **决策**：页面默认加载美式英语（`EN`），支持顶部/底部一键切换 `EN / 中文`，并支持通过 `?lang=zh` 链接直达中文版与 `localStorage`（`hongjue_lang`）记住用户语言偏好。
+- **理由**：确保对外发送给美国买手的默认体验原生专业，同时方便内部评审与中文场景演示。
+- **影响与关联文件**：`js/i18n.js`、`js/main.js`、`index.html`。
+
+---
+
+## D-003: 品牌视觉定位与无后端 RFQ 询盘方案
+
+- **日期**：2026-12-13（基于初始提交 `b292ae0` 基线还原）
+- **状态**：Accepted
+- **背景**：B2B 服装采购决策高度依赖“审美可信度 + 真实工厂实力透明度 + 低阻力询盘”，同时需要避免维护独立后端服务器。
+- **决策**：
+  1. 视觉风格定位为 **Editorial Selvedge Atelier × Industrial Precision**（原牛靛蓝 / 原棉米白 / 氧化铜 / 赤耳红），搭配工厂实景、设备清单与资质证书 Lightbox；
+  2. 询盘区（RFQ Studio）在纯前端提供实时交期与产线估算器、结构化 Sourcing Brief 生成（一键复制 + `mailto:` 唤起邮件），并预留可选 `SOURCING_CONFIG.formEndpoint`（Formspree / Basin Webhook）；
+  3. 内置 `@media print` 样式，支持一键打印/保存为美标 Letter 格式的 PDF 工厂能力手册。
+- **理由**：无需自建后端即可完成高质量买手线索收集，且在未配置 Webhook 前也有可用兜底方案。
+- **影响与关联文件**：`css/tokens.css`、`css/components.css`、`js/main.js`、`index.html`。
+
+---
+
+## D-004: 使用 GitHub Pages（`main` 分支 + `.nojekyll`）静态部署
+
+- **日期**：2026-12-13（基于提交 `76c8cce` 与仓库 Pages 配置）
+- **状态**：Accepted
+- **背景**：需要免费、稳定、HTTPS 默认开启的线上预览与正式静态托管方案。
+- **决策**：使用 `lbowei/hongjue`（Public 仓库）的 GitHub Pages，从 `main` 分支根目录 `/` 直接发布至 `https://lbowei.github.io/hongjue/`，并在根目录添加 `.nojekyll` 文件跳过 Jekyll 处理。
+- **理由**：免配置 CI/CD，push 到 `main` 即自动更新上线；添加 `.nojekyll` 避免 Jekyll 对目录或静态资源的意外处理。
+- **影响与关联文件**：`.nojekyll`、`README.md`、GitHub Pages 设置。
+
+---
+
+## D-005: 建立 GitHub 上传前自动总结项目 Context 与决策的强约束机制
+
+- **日期**：2026-12-13
+- **状态**：Accepted
+- **背景**：项目会在多个独立对话周期中持续演进，用户希望每次上传到 GitHub 时，都将最近对话的上下文和决策总结并沉淀到仓库里，确保仓库内始终保有从开始至今完整的背景和决策记录。同时仓库当前为 Public 且通过 GitHub Pages 对外发布。
+- **决策**：
+  1. **文档结构与位置**：放在 `main` 分支的 `docs/context/` 下，拆分三份中文为主（技术名词保留英文）的文档：`PROJECT_CONTEXT.md`（当前全景）、`DECISIONS.md`（累计决策日志）、`CONVERSATION_LOG.md`（按时间逆序的每次上传对话摘要）。
+  2. **Public 仓库隐私脱敏**：在规则、Skill 和校验脚本中明确禁止提交密钥/Token、私人联系方式、内部敏感报价或保密合同细节，并在 push 前自动扫描高风险凭据模式。
+  3. **强约束防遗漏体系**：组合配置 `AGENTS.md`（仓库级常驻规则）+ `.agents/skills/github-context-sync/SKILL.md`（标准同步流程）+ `.agents/hooks.json`（`SessionStart` 启动加载提醒 + `PreToolUse` 拦截未更新 `docs/context/CONVERSATION_LOG.md` 的 `git push`，支持 `SKIP_CONTEXT_SYNC=1` 紧急跳过）+ Antigravity 账户级项目 Skill 备份（`hongjue-github-context-sync`）。
+- **理由**：将规则与 Hook 随仓库版本化管理，确保每次新开云端/本地会话都自动生效，不依赖人工记忆；三文件分层兼顾“快速读懂现状”与“完整追溯历史决策”。
+- **影响与关联文件**：`docs/context/*`、`AGENTS.md`、`.agents/hooks.json`、`.agents/hooks/*`、`.agents/skills/github-context-sync/*`。
