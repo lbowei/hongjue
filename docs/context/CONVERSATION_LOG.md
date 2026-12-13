@@ -5,6 +5,19 @@
 
 ---
 
+## 2026-12-13 — 网站改版前全量同步（确认上传节奏、拉取远程最新代码与开启实时预览）
+
+- **关联变更**：同步拉取 `origin/main` 最新 5 笔提交（`38798ce`～`d9e41b6`，含 `designs/` 评审页、`hjdenim.com` 域名/SEO 适配及 `wrangler.jsonc` / `.assetsignore` Cloudflare Workers 配置），并更新 `docs/context/PROJECT_CONTEXT.md` 与 `docs/context/CONVERSATION_LOG.md`。
+- **对话摘要与新增 Context**：
+  - 用户确认保持现状上传节奏：平时先在本地/实时预览中迭代与确认，等用户指令上传时再自动总结 `docs/context/` 并 `git push`（避免未确认改动直接上线到正式域名 `hjdenim.com`）。
+  - 在当前工作区启动了开发实时预览服务，方便后续网站改版时边改边刷新验看效果。
+  - 用户准备正式开始改版网站，要求在动手改代码前先将仓库代码与当前对话上下文全部同步到 GitHub 作为干净基线。
+- **新增 / 变更决策**：沿用 `D-005`（明确保持用户触发上传 + Push 前自动强约束同步 Context 的节奏）；无新增核心决策编号。
+- **下一步计划**：
+  - 结合 `D-006`（首页简洁商务化改版 + 详细内容迁二级页）与最新 `hjdenim.com` 生产配置，按用户具体修改意见开始迭代网站页面。
+
+---
+
 ## 2026-12-13 — 通过 `wrangler.jsonc` 声明式绑定 `www.hjdenim.com`
 
 - **关联变更**：更新 `wrangler.jsonc`（在 `routes` 中显式配置 `hjdenim.com` 与 `www.hjdenim.com` 的 `custom_domain: true`）并同步更新 `docs/context/`。

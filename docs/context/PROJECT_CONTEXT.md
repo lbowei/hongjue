@@ -72,7 +72,7 @@
 
 ### 文档与协作约定
 - **语言**：`docs/context/` 文档以**中文为主**，代码、路径、标识符及专业术语保留英文；面向美国买手的网站正文保持默认 **EN** + **中文**双语切换。
-- **上传前同步**：每次 `git push` 到 GitHub 前，必须先总结最近对话与新增决策并同步到 `docs/context/`，详见 [`AGENTS.md`](../../AGENTS.md) 与 [`.agents/skills/github-context-sync/SKILL.md`](../../.agents/skills/github-context-sync/SKILL.md)。
+- **上传与同步节奏**：保持“**用户确认后触发上传，每次 `git push` 前自动强制同步 Context**”的模式（不擅自在每轮对话后自动 push，避免半成品直接发布至 `hjdenim.com`）；详见 [`AGENTS.md`](../../AGENTS.md) 与 [`.agents/skills/github-context-sync/SKILL.md`](../../.agents/skills/github-context-sync/SKILL.md)。
 
 ---
 
