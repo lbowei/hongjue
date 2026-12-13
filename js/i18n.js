@@ -5,40 +5,79 @@
 
 window.HONGJUE_I18N = {
   en: {
-    page_title: 'Guangdong Hongjue Textile & Apparel — Direct US B2B Denim & Woven Manufacturer',
+    factory_specs: 'Factory specifications',
+    filter_categories: 'Filter product categories',
+    collections_title: 'Denim Collections & Washes | Hongjue Denim',
+    factory_title: 'Manufacturing & Quality Control | Hongjue Denim',
+    contact_page_title: 'Samples & Quotes | Hongjue Denim',
+    skip: 'Skip to content',
+    nav_home: 'Home',
+    nav_partners: 'Partners',
+    menu: 'Menu',
+    close: 'Close',
+    back_top: 'Back to top',
+    footer_name: '© Guangdong Hongjue Textile & Apparel Co., Ltd.',
+    footer_title: 'What are you making next?',
+    footer_cta: 'Start an inquiry',
+    prev: 'Previous slide',
+    next: 'Next slide',
+    hero_first: 'Your label.',
+    hero_second: 'Our denim.',
+    hero_alt: 'Model wearing a washed denim jacket against a mountain backdrop',
+    cut_kicker: 'Xintang   /   Guangzhou',
+    cut_first: 'From pattern',
+    cut_second: 'to production.',
+    cut_link: 'Inside the factory',
+    cut_alt: 'Raw denim on a cutting table',
+    wash_kicker: 'Wash development',
+    wash_first: 'Every shade',
+    wash_second: 'of indigo.',
+    wash_link: 'Explore washes',
+    wash_alt: 'Denim swatches in six different washes',
+    see_wash: 'Fabrics & washes',
+    see_all: 'View all collections',
+    women: 'Women’s denim',
+    men: 'Men’s denim',
+    outerwear: 'Outerwear',
+    sample: 'Request a sample',
+    location: 'Xintang, Guangzhou',
+    production_title: 'From sample to scale.',
+    production_desc: 'Bring a tech pack or choose a showroom sample. Our team in Xintang develops the fit and wash with you. Trial orders start at 300 pieces per style.',
+    standards: 'BSCI audit by SGS   /   ISO 9001',
+    see_factory: 'Explore the factory',
+    qc_alt: 'Hongjue staff inspecting garments in the Guangzhou workshop',
+    email_label: 'Email',
+    gallery: 'Photos',
+    history: 'Our story',
+    process: 'Process',
+    manual_copy: 'Select and copy the brief',
+    lb_prev: 'Previous image',
+    lb_next: 'Next image',
+
+    page_title: 'Hongjue Denim | Private Label Denim Manufacturer in Guangzhou',
     brand_name: 'HONGJUE DENIM',
     brand_sub: 'Est. 1995 · Xintang, China',
 
     nav_why: 'Why Hongjue',
-    nav_collections: 'Collections & Wash',
-    nav_factory: 'Factory & Specs',
+    nav_collections: 'Collections',
+    nav_factory: 'Manufacturing',
     nav_compliance: 'Compliance',
     nav_heritage: 'Heritage',
-    nav_cta: 'Request Quote & Samples',
+    nav_cta: 'Get in touch',
 
-    hero_kicker: 'Direct OEM / ODM Denim & Woven Manufacturing · Xintang "Denim Capital"',
-    hero_title: 'Precision Denim Craft. Agile US Supply Chain.',
-    hero_sub:
-      'Over 30 years of specialized denim and woven garment manufacturing in Guangzhou—trusted by Inditex, Mango, Lee, Dickies, Only, and Shein. Delivering 50–60 new weekly denim designs, patented functional textiles, and 48-hour to 7-day quick-response sampling for American brands.',
-    hero_cta_primary: 'Start Sample & Quote Inquiry',
-    hero_cta_secondary: 'Explore Factory Specs & Equipment',
+    hero_kicker: 'Denim manufacturer   /   Est. 1995',
+    hero_cta_primary: 'Explore collections',
 
-    m1_val: '30+ Years',
-    m1_lbl: 'Denim Heritage (Since 1995)',
-    m2_val: '200,000+ pcs',
-    m2_lbl: 'Monthly Production Capacity',
-    m3_val: '50–60 / wk',
-    m3_lbl: 'New Denim Styles Developed',
-    m4_val: '48h – 7d',
-    m4_lbl: 'Quick-Response Sampling & Reorders',
-    m5_val: 'BSCI · ISO 9001',
-    m5_lbl: 'National High-Tech Enterprise',
+    m1_lbl: 'Year established',
+    m2_lbl: 'Pieces per month',
+    m3_lbl: 'Product developers',
+    m4_val: '48h–7d',
+    m4_lbl: 'Sample turnaround',
 
-    clients_title: 'Proven Global Manufacturing Track Record',
-    clients_note: 'Production & sourcing partner across global retail, contemporary & fast-fashion brands',
+    clients_title: 'Selected clients',
 
-    why_eyebrow: '01 / Built For US Merchandising & Sourcing Teams',
-    why_title: 'Why Leading Apparel Brands Partner With Hongjue',
+    why_eyebrow: 'Working together',
+    why_title: 'Why Hongjue',
     why_lead:
       'Engineered to bridge high-design boutique expectations with disciplined commercial scale—eliminating inventory risk without sacrificing fabric innovation or wash consistency.',
 
@@ -66,10 +105,9 @@ window.HONGJUE_I18N = {
       'Flagship Guangzhou R&D and high-craft manufacturing campus (10,000+ m²) complemented by long-standing technical joint-venture factories in Bangladesh and Cambodia for tariff-sensitive volume programs.',
     p4_meta: 'Guangzhou Flagship + SE Asia JV Access',
 
-    col_eyebrow: '02 / Product Architecture & Wash Studio',
-    col_title: 'Signature Categories & Textile Engineering',
-    col_lead:
-      'Full-package OEM execution from your tech packs or curated ODM selection from our weekly showroom archive—tailored to US sizing, fit blocks, and wash standards.',
+    col_eyebrow: 'Private label denim',
+    col_title: 'Collections & washes',
+    col_lead: 'Start with a style from our showroom or send us your tech pack. We can match the fit, fabric and wash to your collection.',
 
     flt_all: 'All Categories',
     flt_womens: "Women's Denim",
@@ -80,8 +118,7 @@ window.HONGJUE_I18N = {
 
     c1_tag: "Women's Collection",
     c1_title: "Women's Contemporary & Wide-Leg Denim",
-    c1_desc:
-      'High-rise tailored wide-legs, vintage straight, sculpted flare, and effortless denim skirts engineered for superior stretch recovery and zero-sag waistbands.',
+    c1_desc: 'High-rise wide legs, vintage straight cuts and flares. Choose rigid or stretch denim to shape the fit.',
     c1_spec1_lbl: 'Fabric Weight',
     c1_spec1_val: '9.5 – 13.5 oz',
     c1_spec2_lbl: 'Indicative MOQ',
@@ -90,8 +127,7 @@ window.HONGJUE_I18N = {
 
     c2_tag: "Men's Heritage",
     c2_title: "Men's Selvedge, Tapered & Carpenter",
-    c2_desc:
-      'Rigid Japanese/Chinese red-line selvedge, athletic taper, and utility workwear profiles reinforced with JUKI feed-off-the-arm chain stitching and custom copper hardware.',
+    c2_desc: 'Straight, tapered and carpenter fits in heavier denim. Specify red-line selvedge, chain-stitched hems or custom copper hardware.',
     c2_spec1_lbl: 'Fabric Weight',
     c2_spec1_val: '11.5 – 15.0 oz',
     c2_spec2_lbl: 'Indicative MOQ',
@@ -99,8 +135,7 @@ window.HONGJUE_I18N = {
 
     c3_tag: 'Outerwear & Sets',
     c3_title: 'Denim Jackets, Chore Coats & Woven Tops',
-    c3_desc:
-      'Structured Type I–III trucker silhouettes, heritage chore coats, overshirts, and coordinated woven separates crafted on specialized pocket-setting and bartack lines.',
+    c3_desc: 'Trucker jackets, chore coats and overshirts. Develop a custom wash and match the hardware to the rest of your collection.',
     c3_spec1_lbl: 'Monthly Cap',
     c3_spec1_val: '30,000 jackets',
     c3_spec2_lbl: 'Finish',
@@ -141,14 +176,13 @@ window.HONGJUE_I18N = {
     wtab_thermal: 'Thermal & Aerogel',
     wtab_laser: 'Vintage & Handcraft',
 
-    fac_eyebrow: '03 / Verified Industrial Transparency',
-    fac_title: 'Inside Our Xintang Manufacturing Campus',
-    fac_lead:
-      'Every specification below comes directly from our Guangzhou workshop audit—giving US sourcing directors clear visibility into capacity, automated machinery, and quality systems.',
+    fac_eyebrow: 'Xintang, Guangzhou',
+    fac_title: 'Inside our factory',
+    fac_lead: 'Explore the production lines, equipment and quality checks behind your order.',
 
-    dtab_cap: 'Facility & Monthly Capacity',
-    dtab_eq: 'Verified Equipment Inventory',
-    dtab_qc: '6-Stage Quality Control & Eco-Wash',
+    dtab_cap: 'Capacity',
+    dtab_eq: 'Equipment',
+    dtab_qc: 'Quality control',
 
     cap1_lbl: 'Campus Footprint',
     cap1_val: '10,000+ m²',
@@ -189,7 +223,7 @@ window.HONGJUE_I18N = {
     qc6_title: 'Pull-Testing, Metal Scan & Export Pack',
     qc6_desc: 'GAOPIN GP-608 snap/button tension testing, 100% double-pass EASEMENT needle detection, GREENMAC vacuum steam pressing, and AQL carton audit.',
 
-    gal_title: 'Authentic Factory & Showroom Walkthrough',
+    gal_title: 'Factory & showroom',
     gal_hint: 'Click any photograph to inspect full resolution',
     gal_zoom: 'Inspect',
 
@@ -201,8 +235,8 @@ window.HONGJUE_I18N = {
     gal_cap_qc: 'Dedicated Finishing, Seam Inspection & Export Packaging Tables (13 Full-Time QC Specialists)',
     gal_cap_ecowash: 'Partner Eco-Wash Facility Wastewater Treatment Plant — 3,500 Tons/Day Capacity, GB4287-2012 Monitored',
 
-    comp_eyebrow: '04 / Compliance, Audits & Intellectual Property',
-    comp_title: 'Verified Credentials For US Retail Onboarding',
+    comp_eyebrow: 'Audits & documentation',
+    comp_title: 'Certifications & patents',
     comp_lead:
       'Built to pass vendor compliance onboarding with North American department stores, specialty chains, and venture-backed apparel brands.',
 
@@ -237,8 +271,8 @@ window.HONGJUE_I18N = {
     cert6_desc: 'Bespoke all-denim evening gown auctioned for RMB 100,000 at the 2014 Xintang International Denim Culture Festival and reserved as a permanent museum exhibit.',
     cert6_id: 'Permanent Museum Archive',
 
-    her_eyebrow: '05 / Two Generations of Denim Mastery',
-    her_title: 'Three Decades From Eastern Europe To Global Retail',
+    her_eyebrow: 'Since 1995',
+    her_title: 'Our story',
     her_lead:
       'Founded in 1995 and modernized in 2017 by UK-educated second-generation leadership, combining traditional master tailoring with data-driven Industry 4.0 responsiveness.',
 
@@ -264,8 +298,8 @@ window.HONGJUE_I18N = {
     fig_runway: '2012–2014 U*STYLE International Runway Tours & Xintang Denim Festival Couture Craftsmanship',
     fig_campus: 'Planned 30-Mu Denim R&D & Digital Supply Chain Base — Integrating Design Lab, Runway, Museum & Smart Logistics',
 
-    proc_eyebrow: '06 / Frictionless US Partner Onboarding',
-    proc_title: 'From Tech Pack To US Warehouse In Four Clear Steps',
+    proc_eyebrow: 'How we work',
+    proc_title: 'From tech pack to delivery',
     proc_lead: 'Structured communication in English, transparent milestone tracking, and reliable shipping terms built for American buyers.',
 
     pr1_tag: 'Step 01 · Within 24 Hours',
@@ -281,14 +315,12 @@ window.HONGJUE_I18N = {
     pr4_t: 'US Delivery & 48h Agile Reorders',
     pr4_d: 'Flexible ocean or air freight directly to LA, NY, or your 3PL warehouse—with reserved greige fabric stock enabling rapid test-and-repeat replenishment.',
 
-    rfq_eyebrow: '07 / Start Your Partnership Inquiry',
-    rfq_title: 'Request Pricing, Swatch Books & Sample Production',
-    rfq_lead:
-      'Configure your target program below for an instant production-track estimate, or schedule a live video walkthrough of our Xintang showroom floor.',
+    rfq_eyebrow: 'Contact Hongjue',
+    rfq_title: 'Samples & quotes',
+    rfq_lead: 'Choose a product and order size to estimate timing. Prepare a brief below, then email it to our Guangzhou team.',
 
-    contact_title: 'Guangzhou Flagship & US Export Desk',
-    contact_desc:
-      'Direct factory pricing with zero middleman markups. Our English-speaking merchandising team responds within one US business day.',
+    contact_title: 'Guangzhou office',
+    contact_desc: 'Already have a tech pack? Email it to us with your quantities and target delivery date.',
     lbl_addr: 'Factory & R&D Headquarters',
     val_addr: 'No. 12 Huijing South Road, Xintang Town, Zengcheng District, Guangzhou, Guangdong 511340, China',
     lbl_tel: 'Direct Factory Line',
@@ -332,14 +364,14 @@ window.HONGJUE_I18N = {
     ph_city: 'e.g., Los Angeles, CA / New York, NY',
     fld_notes: 'Project Notes, Target Price / FOB, Wash Reference or Delivery Window',
     ph_notes: 'Tell us about your fit silhouettes, target weight (oz), wash finishes, or upcoming season timeline...',
-    btn_submit: 'Generate Sourcing Brief & Submit Inquiry',
-    sla_note: 'Direct response within 24 hours · NDA friendly',
+    btn_submit: 'Prepare inquiry',
+    sla_note: 'Review your brief before sending by email.',
 
-    conf_title: 'Sourcing Brief Ready For Direct Factory Dispatch',
-    conf_sub: 'Your project profile and production estimate have been compiled below. Copy the brief or open your email client to send directly to our export desk.',
+    conf_title: 'Your brief is ready',
+    conf_sub: 'Copy the brief or open a draft in your email app. Attach your references and send it to us.',
     btn_copy: 'Copy Sourcing Brief',
     btn_copied: 'Copied to Clipboard',
-    btn_mailto: 'Send via Email Client',
+    btn_mailto: 'Open email draft',
     btn_reset: 'Edit Inquiry',
 
     footer_desc:
@@ -350,40 +382,79 @@ window.HONGJUE_I18N = {
   },
 
   zh: {
-    page_title: '广东宏爵纺织服饰有限公司 — 面向北美及全球品牌的专业牛仔ODM/OEM源头工厂',
+    factory_specs: '工厂资料',
+    filter_categories: '筛选产品类别',
+    collections_title: '产品与洗水工艺 | 宏爵牛仔',
+    factory_title: '生产实力与质检 | 宏爵牛仔',
+    contact_page_title: '打样与报价 | 宏爵牛仔',
+    skip: '跳到正文',
+    nav_home: '首页',
+    nav_partners: '合作品牌',
+    menu: '菜单',
+    close: '关闭',
+    back_top: '回到顶部',
+    footer_name: '© 广东宏爵纺织服饰有限公司',
+    footer_title: '下一季，你想做什么？',
+    footer_cta: '发起询盘',
+    prev: '上一张',
+    next: '下一张',
+    hero_first: '为你的品牌，',
+    hero_second: '定制牛仔。',
+    hero_alt: '山景前身穿水洗牛仔夹克的模特',
+    cut_kicker: '广州   /   新塘',
+    cut_first: '从打版，',
+    cut_second: '到量产。',
+    cut_link: '走进工厂',
+    cut_alt: '裁床上的原色牛仔布',
+    wash_kicker: '洗水研发',
+    wash_first: '靛蓝的',
+    wash_second: '每一种色调。',
+    wash_link: '探索洗水工艺',
+    wash_alt: '六种洗水色样',
+    see_wash: '面料与洗水',
+    see_all: '查看全部产品',
+    women: '女装牛仔',
+    men: '男装牛仔',
+    outerwear: '夹克与外套',
+    sample: '咨询打样',
+    location: '广州 · 新塘',
+    production_title: '从样衣到量产',
+    production_desc: '提供技术包，或从展厅选款。广州新塘团队与你一起确认版型和洗水，单款 300 件起试。',
+    standards: 'SGS 审核 BSCI   /   ISO 9001',
+    see_factory: '走进工厂',
+    qc_alt: '宏爵广州车间的质检人员在检查成衣',
+    email_label: '邮箱',
+    gallery: '现场实拍',
+    history: '发展历程',
+    process: '合作流程',
+    manual_copy: '请手动复制选中的简报',
+    lb_prev: '上一张',
+    lb_next: '下一张',
+
+    page_title: '宏爵牛仔 | 广东宏爵纺织服饰有限公司',
     brand_name: '宏爵牛仔 HONGJUE',
     brand_sub: '始于1995 · 广州新塘牛仔之都',
 
     nav_why: '核心优势',
-    nav_collections: '产品与洗水研发',
-    nav_factory: '工厂实力与设备',
+    nav_collections: '产品系列',
+    nav_factory: '生产实力',
     nav_compliance: '认证与专利',
     nav_heritage: '品牌历程',
-    nav_cta: '预约打样与报价',
+    nav_cta: '联系我们',
 
-    hero_kicker: '30年牛仔及梭织研发制造源头工厂 · 广东广州新塘',
-    hero_title: '精工牛仔智造，助力全美品牌敏捷供应。',
-    hero_sub:
-      '深耕牛仔服饰领域30余年，服务海澜之家、LEE、UR、MANGO、INDITEX、ONLY、VERO MODA、DICKIES及希音等国内外一线品牌。每周研发50–60款牛仔新品，拥有9项实用新型专利与国家高新技术企业资质，以48小时至7天快反打样与稳定大货交付赋能北美客户。',
-    hero_cta_primary: '立即提交打样 / 报价需求',
-    hero_cta_secondary: '查看厂区实力与设备清单',
+    hero_kicker: '牛仔服装制造商   /   始于 1995 年',
+    hero_cta_primary: '探索产品系列',
 
-    m1_val: '30+ 年',
-    m1_lbl: '专注牛仔服饰研发制造（始于1995）',
-    m2_val: '20万+ 件',
-    m2_lbl: '单月稳定成衣总产能',
-    m3_val: '50–60 款/周',
-    m3_lbl: '牛仔新品研发上新速度',
-    m4_val: '48小时 – 7天',
-    m4_lbl: '快反打样与柔性补单周期',
-    m5_val: 'BSCI · ISO 9001',
-    m5_lbl: '国家高新技术企业认证',
+    m1_lbl: '创立年份',
+    m2_lbl: '月产能（件）',
+    m3_lbl: '研发团队（人）',
+    m4_val: '48小时–7天',
+    m4_lbl: '快反打样周期',
 
-    clients_title: '长期合作与服务品牌矩阵',
-    clients_note: '历经欧美快时尚、国际经典牛仔及国内头部零售品牌严苛品质验证',
+    clients_title: '部分合作品牌',
 
-    why_eyebrow: '01 / 面向北美买手与服装品牌的供应优势',
-    why_title: '为什么全美服装商家选择宏爵作为核心供应商',
+    why_eyebrow: '品牌合作',
+    why_title: '选择宏爵的理由',
     why_lead:
       '将高端设计师品牌的美学要求与工业化敏捷制造相结合——帮助采购商显著降低库存压力，同时确保版型稳定、洗水还原度与货期准时率。',
 
@@ -411,10 +482,9 @@ window.HONGJUE_I18N = {
       '新塘总部（10,000+㎡厂房）聚焦中高端研发与快反制造，同时在孟加拉、柬埔寨设有长期技术合资工厂，为美线大货提供灵活产能与关税协同方案。',
     p4_meta: '广州旗舰基地 + 东南亚技术协同',
 
-    col_eyebrow: '02 / 核心产品线与洗水研发实验室',
-    col_title: '全品类产品架构与差异化面料工艺',
-    col_lead:
-      '支持美国客户来图来样定制（OEM），亦可直接从每周上新的千款展厅样衣中选款贴牌（ODM），全面匹配美标尺码与环保洗水规范。',
+    col_eyebrow: '品牌牛仔定制',
+    col_title: '产品与洗水工艺',
+    col_lead: '从展厅选款，或发来技术包。我们可按系列需求开发版型、匹配面料和洗水工艺。',
 
     flt_all: '全部品类',
     flt_womens: '女装牛仔',
@@ -425,8 +495,7 @@ window.HONGJUE_I18N = {
 
     c1_tag: '女装核心系列',
     c1_title: '女装高腰阔腿与时尚修身牛仔',
-    c1_desc:
-      '涵盖美式高腰阔腿裤、复古直筒、微喇及牛仔半裙等畅销版型，兼顾高弹回弹性与水洗自然猫须立体感。',
+    c1_desc: '从高腰阔腿、复古直筒到微喇，可按版型选用无弹或弹力牛仔面料。',
     c1_spec1_lbl: '面料克重',
     c1_spec1_val: '9.5 – 13.5 oz',
     c1_spec2_lbl: '参考起订量',
@@ -435,8 +504,7 @@ window.HONGJUE_I18N = {
 
     c2_tag: '男装传承系列',
     c2_title: '男装赤耳原牛、锥形与工装系列',
-    c2_desc:
-      '经典原色赤耳丹宁、修身锥形裤与重工工装裤，采用重机埋夹车双链线工艺与定制红铜五金件加固，质感厚重耐穿。',
+    c2_desc: '直筒、锥形及工装版型，可选厚磅赤耳面料、双链线裤脚与定制铜五金。',
     c2_spec1_lbl: '面料克重',
     c2_spec1_val: '11.5 – 15.0 oz',
     c2_spec2_lbl: '参考起订量',
@@ -444,8 +512,7 @@ window.HONGJUE_I18N = {
 
     c3_tag: '外套与梭织',
     c3_title: '牛仔夹克、工装外套与梭织上衣',
-    c3_desc:
-      '经典卡车司机夹克、猎装外套与衬衫式外搭，配合自动贴袋机与电子打枣机实现口袋与门襟毫米级对称精度。',
+    c3_desc: '经典牛仔夹克、工装外套及衬衫式外搭，可按系列要求定制洗水工艺及五金。',
     c3_spec1_lbl: '上衣月产能',
     c3_spec1_val: '30,000 件/月',
     c3_spec2_lbl: '工艺配置',
@@ -486,14 +553,13 @@ window.HONGJUE_I18N = {
     wtab_thermal: '气凝胶极寒保暖',
     wtab_laser: '复古激光与手工',
 
-    fac_eyebrow: '03 / 真实可验的工业实力',
-    fac_title: '走进新塘核心制造基地与设备档案',
-    fac_lead:
-      '以下数据均取自广州新塘工厂实测设备清单与产线编制，让全美品牌采购负责人在洽谈前即可清晰掌握产能、自动化设备与品控细节。',
+    fac_eyebrow: '广州 · 新塘',
+    fac_title: '走进宏爵工厂',
+    fac_lead: '了解订单背后的生产线、设备和质检流程。',
 
-    dtab_cap: '厂区规模与月产能',
-    dtab_eq: '车间核心设备清单',
-    dtab_qc: '六步全检品控与环保洗水',
+    dtab_cap: '生产能力',
+    dtab_eq: '设备清单',
+    dtab_qc: '质量控制',
 
     cap1_lbl: '厂区与办公面积',
     cap1_val: '10,000+ ㎡',
@@ -534,7 +600,7 @@ window.HONGJUE_I18N = {
     qc6_title: '拉力测试、双道检针与出口包装',
     qc6_desc: '配备 GAOPIN GP-608 纽扣拉力测试仪、两台 EASEMENT 检针机100%过检、GREENMAC 抽湿烫台整烫及AQL抽检装箱。',
 
-    gal_title: '厂区实景与研发中心导览',
+    gal_title: '厂区与展厅实拍',
     gal_hint: '点击任意实景图片可查看大图与详情说明',
     gal_zoom: '查看大图',
 
@@ -546,8 +612,8 @@ window.HONGJUE_I18N = {
     gal_cap_qc: '后整理查货、整烫与出口包装区 — 13位专职QC全流程把关',
     gal_cap_ecowash: '配套绿色环保洗水污水处理中心 — 3,500吨/日处理规模，符合GB4287-2012标准',
 
-    comp_eyebrow: '04 / 国际验厂合规与技术背书',
-    comp_title: '满足全美零售商验厂准入的权威资质',
+    comp_eyebrow: '验厂与资质',
+    comp_title: '认证与专利',
     comp_lead:
       '完备的社会责任验厂、ISO质量体系认证与国家级高新技术专利积累，助力品牌商家顺畅完成新供应商导入审批。',
 
@@ -582,8 +648,8 @@ window.HONGJUE_I18N = {
     cert6_desc: '自主研发的全牛仔原料高定晚礼服于新塘国际牛仔文化节拍出10万元高价，并获政府预订作为新塘牛仔博物馆永久藏品。',
     cert6_id: '官方博物馆典藏级工艺',
 
-    her_eyebrow: '05 / 两代人三十载牛仔匠心传承',
-    her_title: '从1995年北京起步到引领全球现代牛仔供应链',
+    her_eyebrow: '始于 1995 年',
+    her_title: '宏爵历程',
     her_lead:
       '1995年创业深耕外贸，2017年英国留学归国二代掌舵升级“宏爵纺织”，将老一辈精工制衣底蕴与现代工业4.0及跨国品牌服务融为一体。',
 
@@ -609,8 +675,8 @@ window.HONGJUE_I18N = {
     fig_runway: '2012–2014年 U*STYLE 国际巡展及新塘牛仔文化节高定工艺呈现',
     fig_campus: '规划30亩现代化牛仔研发与供应链总部基地——集研发区、T台发布、博物馆与智能物流于一体',
 
-    proc_eyebrow: '06 / 顺畅无忧的北美合作流程',
-    proc_title: '从设计图纸到美国仓门的四步高效交付',
+    proc_eyebrow: '合作流程',
+    proc_title: '从技术包到交付',
     proc_lead: '全程英文业务团队无缝对接，透明节点把控与灵活贸易条款，让跨国换厂切换轻松可靠。',
 
     pr1_tag: '第一步 · 24小时内响应',
@@ -626,14 +692,12 @@ window.HONGJUE_I18N = {
     pr4_t: '美线物流交付与48小时快反补单',
     pr4_d: '支持直发洛杉矶、纽约港口或海外仓3PL；预留坯布实现爆款48小时极速补单循环。',
 
-    rfq_eyebrow: '07 / 开启供应链合作洽谈',
-    rfq_title: '申请产品报价、面料色卡册及打样排期',
-    rfq_lead:
-      '勾选您的目标品类与订单规模，实时估算打样及大货排期，或预约新塘研发中心视频看厂连线。',
+    rfq_eyebrow: '联系宏爵',
+    rfq_title: '打样与报价',
+    rfq_lead: '选择产品和订单数量，查看预计交期。填写信息生成询盘简报后，通过邮件发给广州团队。',
 
-    contact_title: '广州新塘总部 · 北美外贸直联',
-    contact_desc:
-      '源头工厂直供，无中间商加价。专业英文跟单与版房团队将在一个工作日内为您提供一对一方案。',
+    contact_title: '广州新塘总部',
+    contact_desc: '已有技术包？可直接发邮件给我们，并注明数量和目标交期。',
     lbl_addr: '总部及生产研发地址',
     val_addr: '中国广东省广州市增城区新塘镇汇景南路12号（邮编 511340）',
     lbl_tel: '工厂直拨热线',
@@ -677,14 +741,14 @@ window.HONGJUE_I18N = {
     ph_city: '例如：Los Angeles, CA / New York, NY',
     fld_notes: '补充需求、目标FOB价格、洗水工艺或目标交货期',
     ph_notes: '请简述您的核心版型、面料克重偏好、期望起订量或合作计划...',
-    btn_submit: '生成采购需求简报并提交',
-    sla_note: '24小时内专属回复 · 支持签署保密协议(NDA)',
+    btn_submit: '生成询盘简报',
+    sla_note: '核对简报后，请通过邮件发送。',
 
-    conf_title: '您的采购合作简报已生成',
-    conf_sub: '系统已根据您的勾选生成专业英文/双语采购需求单，您可一键复制发送至客户邮箱或微信，或直接唤起邮件发送。',
+    conf_title: '询盘简报已生成',
+    conf_sub: '复制简报或打开邮件草稿，附上参考资料后发送给我们。',
     btn_copy: '一键复制需求简报',
     btn_copied: '已复制到剪贴板',
-    btn_mailto: '通过邮件客户端发送',
+    btn_mailto: '打开邮件草稿',
     btn_reset: '修改重填',
 
     footer_desc:

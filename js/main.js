@@ -48,10 +48,11 @@ const SOURCING_CONFIG = {
   function applyLanguage(lang) {
     state.lang = lang === 'zh' ? 'zh' : 'en';
     const dict = window.HONGJUE_I18N[state.lang];
-    const dyn = window.HONGJUE_DYNAMIC[state.lang];
 
     document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = dict.page_title;
+    const switcher = document.querySelector('.lang');
+    switcher.textContent = state.lang === 'zh' ? 'EN' : '中文';
+    switcher.lang = state.lang === 'zh' ? 'en' : 'zh-CN';
 
     try {
       localStorage.setItem('hongjue_lang', state.lang);
@@ -73,24 +74,82 @@ const SOURCING_CONFIG = {
       }
     });
 
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      const active = btn.getAttribute('data-lang') === state.lang;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
+    for (const [attribute, target] of [['data-label', 'aria-label'], ['data-alt', 'alt']]) {
+      document.querySelectorAll('[' + attribute + ']').forEach(el => {
+        el.setAttribute(target, dict[el.getAttribute(attribute)]);
+      });
+    }
 
-    renderWashDetail(state.activeWash);
-    renderEquipmentTables(dyn.equipment);
-    updateEstimate();
+    if (document.getElementById('wash-lab')) renderWashDetail(state.activeWash);
+    if (document.getElementById('factory')) renderEquipmentTables(window.HONGJUE_DYNAMIC[state.lang].equipment);
+    if (document.getElementById('rfq-form')) updateEstimate();
   }
 
   function initLanguageToggles() {
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-lang');
-        if (target && target !== state.lang) {
-          applyLanguage(target);
-        }
+    document.querySelector('.lang').addEventListener('click', () => {
+      applyLanguage(state.lang === 'en' ? 'zh' : 'en');
+      const url = new URL(location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.set('lang', state.lang);
+        history.replaceState(null, '', url);
+      }
+    });
+  }
+
+  // Preserve incoming bookmarks for sections that moved off the homepage.
+  function resolveBookmark() {
+    if (!document.body.classList.contains('home')) return;
+    const pages = {
+      '#contact': 'contact/',
+      '#rfq-form': 'contact/',
+      '#photos': 'factory/',
+      '#wash-lab': 'collections/',
+      '#factory': 'factory/',
+      '#compliance': 'factory/',
+      '#why-hongjue': 'factory/',
+      '#process': 'factory/',
+      '#heritage': 'factory/',
+    };
+    if (pages[location.hash]) {
+      location.replace(pages[location.hash] + location.search + location.hash);
+    } else if (location.hash === '#clients') {
+      location.replace('#partners');
+    }
+  }
+
+  function initCampaign() {
+    const slides = document.querySelectorAll('.scene');
+    if (!slides.length) return;
+    const controls = document.querySelector('.controls');
+    let current = 0;
+    function changeSlide(step) {
+      slides[current].hidden = true;
+      current = (current + step + slides.length) % slides.length;
+      slides[current].hidden = false;
+      controls.querySelector('.count').textContent = String(current + 1).padStart(2, '0');
+      controls.style.setProperty('--progress', ((current + 1) * 100 / slides.length) + '%');
+    }
+    controls.hidden = false;
+    controls.querySelectorAll('[data-step]').forEach(button => {
+      button.addEventListener('click', () => changeSlide(Number(button.dataset.step)));
+    });
+    controls.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') changeSlide(-1);
+      if (event.key === 'ArrowRight') changeSlide(1);
+    });
+
+    document.querySelectorAll('[data-dialog]').forEach(link => {
+      const panel = document.getElementById(link.dataset.dialog);
+      if (!panel?.showModal) return;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        panel.showModal();
+      });
+      panel.querySelector('.close').addEventListener('click', () => panel.close());
+      panel.addEventListener('click', e => {
+        if (e.target === panel || e.target.closest('a')) panel.close();
       });
     });
   }
@@ -124,6 +183,12 @@ const SOURCING_CONFIG = {
     }
 
     menuBtn.addEventListener('click', () => toggleDrawer());
+    document.addEventListener('click', event => {
+      if (!drawer.hidden && !drawer.contains(event.target) && !menuBtn.contains(event.target)) {
+        toggleDrawer(false);
+      }
+    });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', () => toggleDrawer(false));
 
     drawer.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => toggleDrawer(false));
@@ -163,26 +228,6 @@ const SOURCING_CONFIG = {
         });
       });
     });
-
-    document.querySelectorAll('.inquire-link').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const line = link.getAttribute('data-inquire-cat');
-        if (line) {
-          e.preventDefault();
-          const chip = document.querySelector(`.chip-btn[data-cat="${line}"]`);
-          if (chip && !chip.classList.contains('is-selected')) {
-            chip.classList.add('is-selected');
-            chip.setAttribute('aria-pressed', 'true');
-            state.selectedCategories.add(line);
-            updateEstimate();
-          }
-          const target = document.getElementById('contact');
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        }
-      });
-    });
   }
 
   /* ------------------------------------------------------------------------
@@ -208,8 +253,34 @@ const SOURCING_CONFIG = {
     if (s2Val) s2Val.textContent = data.spec2_val;
   }
 
+  function initTabNavigation() {
+    document.querySelectorAll('[role="tablist"]').forEach(list => {
+      const tabs = [...list.querySelectorAll('[role="tab"]')];
+      tabs.forEach((tab, i) => {
+        tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+        tab.addEventListener('click', () => {
+          tabs.forEach(item => { item.tabIndex = item === tab ? 0 : -1; });
+        });
+        tab.addEventListener('keydown', event => {
+          let next;
+          switch (event.key) {
+            case 'Home': next = 0; break;
+            case 'End': next = tabs.length - 1; break;
+            case 'ArrowLeft': next = (i + tabs.length - 1) % tabs.length; break;
+            case 'ArrowRight': next = (i + 1) % tabs.length; break;
+            default: return;
+          }
+          event.preventDefault();
+          tabs[next].focus();
+          tabs[next].click();
+        });
+      });
+    });
+  }
+
   function initWashLab() {
     const btns = document.querySelectorAll('.wash-tab-btn');
+    const panel = document.getElementById('wash-detail');
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
         const key = btn.getAttribute('data-wash');
@@ -218,6 +289,7 @@ const SOURCING_CONFIG = {
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-selected', active ? 'true' : 'false');
         });
+        panel.setAttribute('aria-labelledby', btn.id);
         renderWashDetail(key);
       });
     });
@@ -327,6 +399,13 @@ const SOURCING_CONFIG = {
 
     document.addEventListener('keydown', (e) => {
       if (lb.hasAttribute('hidden')) return;
+      if (e.key === 'Tab' && !e.shiftKey && document.activeElement === lbClose) {
+        e.preventDefault();
+        lbPrev.focus();
+      } else if (e.key === 'Tab' && e.shiftKey && document.activeElement === lbPrev) {
+        e.preventDefault();
+        lbClose.focus();
+      }
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') showIndex(state.lightboxIndex - 1);
       if (e.key === 'ArrowRight') showIndex(state.lightboxIndex + 1);
@@ -350,8 +429,20 @@ const SOURCING_CONFIG = {
   }
 
   function initRfqStudio() {
+    // Only select valid categories that have a matching RFQ control.
+    const category = new URLSearchParams(location.search).get('category');
+    const chips = [...document.querySelectorAll('.chip-btn[data-cat]')];
+    if (chips.some(chip => chip.dataset.cat === category)) {
+      state.selectedCategories = new Set([category]);
+      chips.forEach(chip => {
+        const active = chip.dataset.cat === category;
+        chip.classList.toggle('is-selected', active);
+        chip.setAttribute('aria-pressed', String(active));
+      });
+    }
+
     // Category Multi-Select Chips
-    document.querySelectorAll('.chip-btn[data-cat]').forEach((btn) => {
+    chips.forEach((btn) => {
       btn.addEventListener('click', () => {
         const cat = btn.getAttribute('data-cat');
         if (btn.classList.contains('is-selected') && state.selectedCategories.size > 1) {
@@ -407,6 +498,12 @@ const SOURCING_CONFIG = {
     }
 
     if (!form) return;
+    const hideOutdatedBrief = () => {
+      if (confirmation) confirmation.hidden = true;
+    };
+    form.addEventListener('input', hideOutdatedBrief);
+    form.querySelectorAll('.chip-btn').forEach(chip => chip.addEventListener('click', hideOutdatedBrief));
+    document.querySelector('.lang').addEventListener('click', hideOutdatedBrief);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -421,6 +518,8 @@ const SOURCING_CONFIG = {
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
       if (!company || !contact || !emailValid) {
         if (errorBox) {
+          errorBox.tabIndex = -1;
+          errorBox.focus();
           errorBox.textContent =
             state.lang === 'zh'
               ? '请填写品牌/公司名称、您的姓名及有效的电子邮箱。'
@@ -445,7 +544,7 @@ const SOURCING_CONFIG = {
         `Brand / Company : ${company}`,
         `Contact         : ${contact}`,
         `Work Email      : ${email}`,
-        `Location        : ${city || 'USA'}`,
+        `Location        : ${city || '—'}`,
         `Categories      : ${selectedLabels.join(', ')}`,
         `Target Volume   : ${volEl ? volEl.textContent.trim() : state.volume}`,
         `Engagement Mode : ${srvEl ? srvEl.textContent.trim() : state.service}`,
@@ -466,7 +565,7 @@ const SOURCING_CONFIG = {
             body: JSON.stringify({ company, contact, email, city, selectedLabels, volume: state.volume, service: state.service, notes }),
           });
         } catch (_) {
-          /* continue cleanly to confirmation card */
+          /* Keep the email option available. */
         }
       }
 
@@ -478,7 +577,7 @@ const SOURCING_CONFIG = {
       }
       if (confirmation) {
         confirmation.removeAttribute('hidden');
-        confirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        confirmation.scrollIntoView({ block: 'nearest' });
       }
     });
 
@@ -492,7 +591,8 @@ const SOURCING_CONFIG = {
             copyBtn.textContent = window.HONGJUE_I18N[state.lang].btn_copy;
           }, 2200);
         } catch (_) {
-          /* clipboard fallback ignored */
+          window.getSelection()?.selectAllChildren(briefPre);
+          copyBtn.textContent = window.HONGJUE_I18N[state.lang].manual_copy;
         }
       });
     }
@@ -500,6 +600,7 @@ const SOURCING_CONFIG = {
     if (resetBtn && confirmation) {
       resetBtn.addEventListener('click', () => {
         confirmation.setAttribute('hidden', '');
+        form.scrollIntoView({ block: 'start' });
       });
     }
   }
@@ -533,9 +634,17 @@ const SOURCING_CONFIG = {
      Boot
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
+    resolveBookmark();
+    window.addEventListener('hashchange', resolveBookmark);
+    document.querySelectorAll('[data-email]').forEach(link => {
+      link.textContent = SOURCING_CONFIG.email;
+      link.href = 'mailto:' + SOURCING_CONFIG.email;
+    });
+    initCampaign();
     initLanguageToggles();
     initHeaderAndDrawer();
     initCollections();
+    initTabNavigation();
     initWashLab();
     initDossierTabs();
     initLightbox();

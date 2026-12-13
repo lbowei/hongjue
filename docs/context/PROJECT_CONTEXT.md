@@ -36,10 +36,12 @@
 项目采用**零依赖纯静态前端架构（HTML5 + CSS3 + Vanilla JS）**，无需 Node/打包器即可在 Cloudflare Workers Static Assets / GitHub Pages / Vercel / Netlify 直接托管。
 
 ### 目录结构
-- `index.html`：语义化双语单页官网与 RFQ 询盘工作台（共 9 大内容区：Hero、品牌客户矩阵、Why Hongjue、产品线与洗水研发实验室、工厂实力与设备档案、认证与专利、品牌发展历程、4 步合作流程、RFQ 询盘与联系区），已配置 `https://hjdenim.com/` 的 `canonical`、Open Graph 及 Twitter Card 标签。
+- `index.html` 为双语首页，采用 G「品牌大片」。首屏展示牛仔形象照与合作品牌，下方展示精选款式、工厂概况、核心数字和询盘入口。
+- `collections/index.html` 提供产品筛选及洗水实验室。`factory/index.html` 展示工厂设备、质检、资质、合作流程及沿革，支持打印工厂资料。`contact/index.html` 提供联系方式、交期估算及询盘摘要，可用 `?category=mens#rfq-form` 等链接预选品类。
+- `css/home.css` 定义首页排版与产品详情弹窗，`css/site.css` 统一各页导航、页尾及二级页样式。
 - `wrangler.jsonc` 与 `.assetsignore`：Cloudflare Workers Static Assets 静态资源部署配置，声明式绑定 `hjdenim.com` 与 `www.hjdenim.com` 自定义域，确保 `main` 分支推送自动发布官网文件，同时在公网生产站上屏蔽 `.agents/`、`docs/`、`designs/`、`AGENTS.md`、`README.md` 等内部文件。
 - `robots.txt` 与 `sitemap.xml`：面向 `https://hjdenim.com/` 的搜索引擎索引配置（已屏蔽 `/designs/`、`/docs/`、`/.agents/` 等内部目录）。
-- `css/fonts.css` 与 `assets/fonts/`（5 个 WOFF2，合计 ~106 KB）：自托管英文字体（Cormorant Garamond、Plus Jakarta Sans、IBM Plex Mono），彻底移除 Google Fonts 外部请求，确保中国大陆与北美均可无阻塞极速加载。
+- `assets/fonts/` 的 7 个 WOFF2 文件由本站托管。首页使用 DM Sans 和 Instrument Serif Italic，二级页面保留 `css/fonts.css` 的英文字体，中文沿用系统字体。
 - `css/tokens.css`：HSL 配色令牌（Raw Selvedge Indigo、Cotton Ecru、Oxidized Copper、Selvedge Red）、字体系统（自托管英文 WOFF2 + 苹方/宋体/微软雅黑原生中文回退）以及 `@media print` 美标 Letter 尺寸 PDF 能力手册打印样式。
 - `css/base.css`：基础排版、栅格布局、斜纹（twill）纹理表面与动效规则。
 - `css/components.css`：页面交互组件、设备表格、Tab、筛选器、RFQ 表单与 Lightbox 样式。
@@ -53,7 +55,7 @@
   6. 工厂实景照与资质证书 Lightbox 大图查看（支持键盘导航）；
   7. RFQ 实时交期/产线估算器、结构化 Sourcing Brief 生成、一键复制、`mailto:` 邮件唤起、可选 `formEndpoint` Webhook 提交、以及一键打印/保存 PDF 能力手册；
   8. `IntersectionObserver` 滚动渐显动画。
-- `assets/editorial/`（5 张）与 `assets/factory/`（15 张）：形象大片、广州厂区实景、展厅、裁床/缝制/质检实拍及官方资质证书图。
+- `assets/editorial/` 存放首页形象图及品类图。当前 `denim-campaign.webp` 为 G 版 AI 生成的概念图。`assets/factory/` 存放厂区、展厅、生产线及资质证书照片。
 - `designs/`：内部改版视觉稿评审页（`noindex`，已在 `.assetsignore` 与 `robots.txt` 中从正式域名屏蔽，仅在 GitHub Pages 保留访问）。
 - `docs/context/`：项目上下文全景、决策日志与对话上传摘要（本目录，已在 `.assetsignore` 中从正式域名屏蔽）。
 - `AGENTS.md` 与 `.agents/`：Agent 协作规则、GitHub Context 同步 Skill 及 Antigravity 生命周期 Hook。
@@ -79,8 +81,8 @@
 
 ## 5. 当前状态与待办事项（Open TODOs）
 
-- [ ] **开通 `@hjdenim.com` 企业域名邮箱并更新站点发信配置**：待用户最终选定邮箱服务商（主要在 Google Workspace 与升级 Apple iCloud+ 之间权衡；用户偏好 Gmail、不偏好 Microsoft 与 Zoho）后，配置 Cloudflare DNS（MX / SPF / DKIM / DMARC），并将 `js/main.js` 与 `index.html` 中暂留的 `sales@u1958.com` 切换为新域名邮箱，同时确认 WhatsApp 与 Formspree / Basin Webhook 配置。
-- [ ] **首页简洁化改版（进行中，边上线边迭代）**：用户反馈现版首页“太杂乱”，与品牌合作应以简洁为主。已出两轮设计方向供选择：第一轮 A 极简奢华 / B 深靛电影感 / C 清爽商务；用户偏好**商务感**但对 C 不满意，第二轮 D 国际大厂风 / E 瑞士网格风 / F 温暖高级风。评审页面：`https://lbowei.github.io/hongjue/designs/`（`designs/` 目录，`noindex`，示意图中的数据/品牌名为 AI 生成占位，正式版须替换为真实素材与核实数据）。**等待用户选定方向**后重建首页。
-- [ ] **详细内容迁移到二级页面**：设备清单、洗水实验室、RFQ 估算器从首页移除，改为二级页面（如 `/factory`），首页保留入口（用户已确认）。
+- [ ] **开通 `@hjdenim.com` 企业域名邮箱并更新站点发信配置**：待用户最终选定邮箱服务商（主要在 Google Workspace 与升级 Apple iCloud+ 之间权衡；用户偏好 Gmail、不偏好 Microsoft 与 Zoho）后，配置 Cloudflare DNS（MX / SPF / DKIM / DMARC），并将 `js/main.js` 及四个页面中暂留的 `sales@u1958.com` 切换为新域名邮箱，同时确认 WhatsApp 与 Formspree / Basin Webhook 配置。
+- [x] **首页简洁化改版**。用户在第三轮选择 G「品牌大片」。首页和三个二级页面已通过中英文响应式预览检查。用户已确认按该版本更新正式站，保留首屏 AI 形象图。
+- [x] **详细内容迁移**。设备、洗水与询盘估算已移至三个二级页面。保留旧首页锚点跳转。
 - [ ] **品牌保护域名（可选）**：已确认 `hongjuedenim.com` 当前可按标准价注册，后续如需要可增购并在 Cloudflare 设置 301 重定向至 `hjdenim.com`。
-- [ ] **上线前业务与体验验收**：检查美国买手视角下的文案、图片加载速度、移动端显示效果与 PDF 打印输出效果。
+- [x] **发布版本确认**。本次将 G 版站点纳入 `main` 的 Cloudflare 自动部署。询盘仍生成邮件草稿，由买家在邮件客户端发送。

@@ -23,22 +23,23 @@ const SOURCING_CONFIG = {
 ## Language Modes (中英文双语切换)
 
 - Default language is **US English** (`EN`) tailored for American apparel buyers.
-- Users can toggle **EN / 中文** at the top header or footer, or you can share `?lang=zh` directly when presenting in Chinese.
+- Users can toggle **EN / 中文** in the header, or you can share `?lang=zh` directly when presenting in Chinese.
 
 ---
 
-## Free Static Deployment (免费部署上线方式)
+## Local preview and deployment (本地预览与部署)
 
-Because this project uses pure HTML5, CSS, and Vanilla JS (no build step required), you can publish it in under 2 minutes on any static host:
-
-1. **GitHub Pages**: Push this repository to `lbowei/hongjue`, then go to **Settings → Pages → Deploy from branch (`main` / root `/`)**.
-2. **Vercel / Cloudflare Pages / Netlify**: Connect `lbowei/hongjue` with empty build command (`""`) and publish directory `.` (root).
+Run `python3 -m http.server 8000` in the repository root and open `http://localhost:8000/`. No build step is required. Cloudflare Workers Static Assets deploys the production site at `hjdenim.com` from `main`. See `AGENTS.md` before publishing.
 
 ---
 
 ## Project Structure
 
-- `index.html` — Semantic bilingual landing page & RFQ studio
+- `index.html` — Bilingual campaign homepage and featured product dialogs
+- `collections/index.html` — Product catalog and wash lab
+- `factory/index.html` — Factory profile, equipment, certificates and print view
+- `contact/index.html` — Contact information, lead-time estimates and email inquiry brief
+- `css/site.css` and `css/home.css` — Shared navigation, page styles and campaign layout
 - `css/tokens.css` — HSL design tokens & print-to-PDF capability sheet rules
 - `css/base.css` — Layout grids, editorial typography & tactile twill surface
 - `css/components.css` — Interactive sections, tables, tabs, filters & lightbox
