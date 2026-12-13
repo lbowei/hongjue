@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /designs/
+Disallow: /docs/
+Disallow: /.agents/
+
+Sitemap: https://hjdenim.com/sitemap.xml

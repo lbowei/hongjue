@@ -24,18 +24,20 @@
 | 项目 | 当前状态 |
 | :--- | :--- |
 | GitHub 仓库 | `lbowei/hongjue`（**Public**，默认分支 `main`） |
-| 线上站点 | `https://lbowei.github.io/hongjue/`（GitHub Pages，`main` 分支根目录 `/` 直接发布，已强制 HTTPS） |
-| 构建方式 | 无构建步骤（Zero-build），已添加 `.nojekyll` 禁用 Jekyll 处理 |
-| 自定义域名 | 暂未配置（`cname: null`） |
+| 正式主域名 | `hjdenim.com`（已于 Cloudflare Registrar 注册，权威 DNS 已由 Cloudflare 托管；正在通过 Cloudflare Pages 绑定上线） |
+| 历史预览地址 | `https://lbowei.github.io/hongjue/`（GitHub Pages，`main` 分支根目录 `/` 发布，已强制 HTTPS） |
+| 构建方式 | 无构建步骤（Zero-build），根目录包含 `.nojekyll`、`robots.txt`、`sitemap.xml` |
+| 企业域名邮箱 | 暂缓配置（已完成 Google Workspace / Apple iCloud+ / Zoho Mail / Spacemail 等方案调研，待网站上线后敲定） |
 
 ---
 
 ## 3. 技术架构与核心模块
 
-项目采用**零依赖纯静态前端架构（HTML5 + CSS3 + Vanilla JS）**，无需 Node/打包器即可在 GitHub Pages / Vercel / Cloudflare Pages / Netlify 直接托管。
+项目采用**零依赖纯静态前端架构（HTML5 + CSS3 + Vanilla JS）**，无需 Node/打包器即可在 Cloudflare Pages / GitHub Pages / Vercel / Netlify 直接托管。
 
 ### 目录结构
-- `index.html`：语义化双语单页官网与 RFQ 询盘工作台（共 9 大内容区：Hero、品牌客户矩阵、Why Hongjue、产品线与洗水研发实验室、工厂实力与设备档案、认证与专利、品牌发展历程、4 步合作流程、RFQ 询盘与联系区）。
+- `index.html`：语义化双语单页官网与 RFQ 询盘工作台（共 9 大内容区：Hero、品牌客户矩阵、Why Hongjue、产品线与洗水研发实验室、工厂实力与设备档案、认证与专利、品牌发展历程、4 步合作流程、RFQ 询盘与联系区），已配置 `https://hjdenim.com/` 的 `canonical`、Open Graph 及 Twitter Card 标签。
+- `robots.txt` 与 `sitemap.xml`：面向 `https://hjdenim.com/` 的搜索引擎索引配置（已屏蔽 `/designs/`、`/docs/`、`/.agents/` 等内部目录）。
 - `css/tokens.css`：HSL 配色令牌（Raw Selvedge Indigo、Cotton Ecru、Oxidized Copper、Selvedge Red）、字体系统（Cormorant Garamond / Plus Jakarta Sans / IBM Plex Mono + Noto Serif/Sans SC）以及 `@media print` 美标 Letter 尺寸 PDF 能力手册打印样式。
 - `css/base.css`：基础排版、栅格布局、斜纹（twill）纹理表面与动效规则。
 - `css/components.css`：页面交互组件、设备表格、Tab、筛选器、RFQ 表单与 Lightbox 样式。
@@ -50,6 +52,7 @@
   7. RFQ 实时交期/产线估算器、结构化 Sourcing Brief 生成、一键复制、`mailto:` 邮件唤起、可选 `formEndpoint` Webhook 提交、以及一键打印/保存 PDF 能力手册；
   8. `IntersectionObserver` 滚动渐显动画。
 - `assets/editorial/`（5 张）与 `assets/factory/`（15 张）：形象大片、广州厂区实景、展厅、裁床/缝制/质检实拍及官方资质证书图。
+- `designs/`：内部改版视觉稿评审页（`noindex`，已在 `robots.txt` 中屏蔽索引）。
 - `docs/context/`：项目上下文全景、决策日志与对话上传摘要（本目录）。
 - `AGENTS.md` 与 `.agents/`：Agent 协作规则、GitHub Context 同步 Skill 及 Antigravity 生命周期 Hook。
 
@@ -74,8 +77,9 @@
 
 ## 5. 当前状态与待办事项（Open TODOs）
 
-- [ ] **首页简洁化改版（进行中，最高优先级）**：用户反馈现版首页“太杂乱”，与品牌合作应以简洁为主。已出两轮设计方向供选择：第一轮 A 极简奢华 / B 深靛电影感 / C 清爽商务；用户偏好**商务感**但对 C 不满意，第二轮 D 国际大厂风 / E 瑞士网格风 / F 温暖高级风。评审页面：`https://lbowei.github.io/hongjue/designs/`（`designs/` 目录，`noindex`，示意图中的数据/品牌名为 AI 生成占位，正式版须替换为真实素材与核实数据）。**等待用户选定方向**后重建首页。
+- [ ] **完成 `hjdenim.com` 在 Cloudflare Pages 的自定义域名绑定与上线验收**：在 Cloudflare 控制台将 `lbowei/hongjue` 接入 Pages 并绑定 `hjdenim.com` 与 `www.hjdenim.com`，验证 HTTPS 访问、分享卡片预览与自动部署；后续可按需评估将 GitHub 仓库转为 Private（Cloudflare Pages 免费支持私有仓库）。
+- [ ] **开通 `@hjdenim.com` 企业域名邮箱并更新站点发信配置**：待用户最终选定邮箱服务商（主要在 Google Workspace 与升级 Apple iCloud+ 之间权衡；用户偏好 Gmail、不偏好 Microsoft 与 Zoho）后，配置 Cloudflare DNS（MX / SPF / DKIM / DMARC），并将 `js/main.js` 与 `index.html` 中暂留的 `sales@u1958.com` 切换为新域名邮箱，同时确认 WhatsApp 与 Formspree / Basin Webhook 配置。
+- [ ] **首页简洁化改版（进行中，边上线边迭代）**：用户反馈现版首页“太杂乱”，与品牌合作应以简洁为主。已出两轮设计方向供选择：第一轮 A 极简奢华 / B 深靛电影感 / C 清爽商务；用户偏好**商务感**但对 C 不满意，第二轮 D 国际大厂风 / E 瑞士网格风 / F 温暖高级风。评审页面：`https://lbowei.github.io/hongjue/designs/`（`designs/` 目录，`noindex`，示意图中的数据/品牌名为 AI 生成占位，正式版须替换为真实素材与核实数据）。**等待用户选定方向**后重建首页。
 - [ ] **详细内容迁移到二级页面**：设备清单、洗水实验室、RFQ 估算器从首页移除，改为二级页面（如 `/factory`），首页保留入口（用户已确认）。
-- [ ] **确认并配置对外联系信息**：检查 `js/main.js` 中 `SOURCING_CONFIG`（当前 `email` 为 `'sales@u1958.com'`，`whatsapp` 与 `formEndpoint` 均为空），决定最终使用的海外业务邮箱、WhatsApp 以及是否接入 Formspree / Basin 表单 Webhook。
-- [ ] **补充早期历史背景（如有）**：如在 2026-12-13 建站前有其他独立对话中的业务定位、目标客户清单或阶段规划，后续可补充至本文件和 `DECISIONS.md`。
-- [ ] **上线前业务与体验验收**：检查美国买手视角下的文案、图片加载速度、移动端显示效果与 PDF 打印输出效果；评估是否绑定自定义域名及配置 SEO / Open Graph 标签。
+- [ ] **品牌保护域名（可选）**：已确认 `hongjuedenim.com` 当前可按标准价注册，后续如需要可增购并在 Cloudflare 设置 301 重定向至 `hjdenim.com`。
+- [ ] **上线前业务与体验验收**：检查美国买手视角下的文案、图片加载速度、移动端显示效果与 PDF 打印输出效果。

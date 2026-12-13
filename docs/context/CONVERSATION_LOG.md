@@ -5,6 +5,22 @@
 
 ---
 
+## 2026-12-13 — 购入独立主域名 `hjdenim.com` 并完成官网上线前域名与 SEO 适配
+
+- **关联变更**：更新 `index.html`（新增 `https://hjdenim.com/` 的 `canonical`、`og:url`、绝对路径 `og:image` 与 Twitter Card 标签，并将联系卡网站更新为 `www.hjdenim.com`）、更新 `js/i18n.js`（双语 `lbl_site` 调整为 Official Website / 官方网站）、新增 `robots.txt`（放行主站并屏蔽 `/designs/`、`/docs/`、`/.agents/` 索引）与 `sitemap.xml`；同步更新 `docs/context/` 三份上下文文档。
+- **对话摘要与新增 Context**：
+  - 针对北美服装买手外发场景，通过 Verisign RDAP/WHOIS 核验 48 个候选 `.com` 域名可用性，评估英文读写拼写体验与品牌一致性后，用户最终选定并在 Cloudflare Registrar 成功购入主域名 `hjdenim.com`（Cloudflare DNS 已生效）。
+  - 明确采用“先上线官网、边开发边迭代”的节奏，提前让 `hjdenim.com` 生效并开始搜索引擎收录，后续改版推送至 `main` 即可自动刷新。
+  - 调研对比了 Google Workspace、Apple iCloud+、Microsoft Exchange Online、Zoho Mail、Spacemail 与 Fastmail 的 2026 价格与用户体量；用户偏好 Gmail 生态、不偏好 Microsoft 与 Zoho，且个人 iCloud 空间已满；决定暂缓邮箱配置，先完成官网绑定上线。
+  - 在新域名邮箱未正式开通前，暂保留站点中的现有 `sales@u1958.com` 联系邮箱，避免访客点击发信时出现退信。
+- **新增 / 变更决策**：新增 `D-007`。
+- **下一步计划**：
+  1. 用户在 Cloudflare 控制台将 `lbowei/hongjue` 绑定到 Cloudflare Pages 并配置自定义域 `hjdenim.com` / `www.hjdenim.com`，验证全美 CDN 与 HTTPS 生效；
+  2. 随后敲定 `@hjdenim.com` 企业邮箱服务商，完成 MX / SPF / DKIM / DMARC 配置并同步更新站点邮箱；
+  3. 同步推进 `D-006` 首页简洁商务化改版。
+
+---
+
 ## 2026-12-13 — 首页简洁化改版：两轮设计方向评审页上线
 
 - **关联变更**：新增 `designs/index.html` 与 `designs/design-a.jpg` ~ `design-f.jpg`（6 张首页设计概念图），线上地址 `https://lbowei.github.io/hongjue/designs/`。
