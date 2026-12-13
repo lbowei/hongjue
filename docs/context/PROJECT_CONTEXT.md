@@ -24,7 +24,7 @@
 | 项目 | 当前状态 |
 | :--- | :--- |
 | GitHub 仓库 | `lbowei/hongjue`（**Public**，默认分支 `main`） |
-| 正式主站 | **`https://hjdenim.com`**（已上线 ✅，Cloudflare Registrar 域名 + Cloudflare Workers Static Assets 托管，全美 CDN + 自动 HTTPS + GitHub 推送自动构建；`www.hjdenim.com` 待补充绑定） |
+| 正式主站 | **`https://hjdenim.com`** 与 **`https://www.hjdenim.com`**（Cloudflare Registrar 域名 + Cloudflare Workers Static Assets 托管，通过 `wrangler.jsonc` 声明式绑定双域，全美 CDN + 自动 HTTPS + GitHub 推送自动构建） |
 | 历史预览地址 | `https://lbowei.github.io/hongjue/`（GitHub Pages，`main` 分支根目录 `/` 发布，仍保留用于内部 `/designs/` 评审） |
 | 构建与部署配置 | 无构建步骤（Zero-build），根目录包含 `wrangler.jsonc`、`.assetsignore`（过滤内部文档与草稿不发布到公网）、`.nojekyll`、`robots.txt`、`sitemap.xml` |
 | 企业域名邮箱 | 暂缓配置（已完成 Google Workspace / Apple iCloud+ / Zoho Mail / Spacemail 等方案调研，待后续敲定） |
@@ -37,7 +37,7 @@
 
 ### 目录结构
 - `index.html`：语义化双语单页官网与 RFQ 询盘工作台（共 9 大内容区：Hero、品牌客户矩阵、Why Hongjue、产品线与洗水研发实验室、工厂实力与设备档案、认证与专利、品牌发展历程、4 步合作流程、RFQ 询盘与联系区），已配置 `https://hjdenim.com/` 的 `canonical`、Open Graph 及 Twitter Card 标签。
-- `wrangler.jsonc` 与 `.assetsignore`：Cloudflare Workers Static Assets 静态资源部署配置，确保 `main` 分支推送自动发布官网文件，同时在公网生产站 `hjdenim.com` 上屏蔽 `.agents/`、`docs/`、`designs/`、`AGENTS.md`、`README.md` 等内部文件。
+- `wrangler.jsonc` 与 `.assetsignore`：Cloudflare Workers Static Assets 静态资源部署配置，声明式绑定 `hjdenim.com` 与 `www.hjdenim.com` 自定义域，确保 `main` 分支推送自动发布官网文件，同时在公网生产站上屏蔽 `.agents/`、`docs/`、`designs/`、`AGENTS.md`、`README.md` 等内部文件。
 - `robots.txt` 与 `sitemap.xml`：面向 `https://hjdenim.com/` 的搜索引擎索引配置（已屏蔽 `/designs/`、`/docs/`、`/.agents/` 等内部目录）。
 - `css/tokens.css`：HSL 配色令牌（Raw Selvedge Indigo、Cotton Ecru、Oxidized Copper、Selvedge Red）、字体系统（Cormorant Garamond / Plus Jakarta Sans / IBM Plex Mono + Noto Serif/Sans SC）以及 `@media print` 美标 Letter 尺寸 PDF 能力手册打印样式。
 - `css/base.css`：基础排版、栅格布局、斜纹（twill）纹理表面与动效规则。
@@ -78,7 +78,6 @@
 
 ## 5. 当前状态与待办事项（Open TODOs）
 
-- [ ] **补绑 `www.hjdenim.com` 自定义域**：`https://hjdenim.com` 已上线生效，还需在 Cloudflare Worker `hongjue` 的 `Domains` 标签下补充添加 `www.hjdenim.com`，确保访客输入带 `www.` 同样可正常访问。
 - [ ] **开通 `@hjdenim.com` 企业域名邮箱并更新站点发信配置**：待用户最终选定邮箱服务商（主要在 Google Workspace 与升级 Apple iCloud+ 之间权衡；用户偏好 Gmail、不偏好 Microsoft 与 Zoho）后，配置 Cloudflare DNS（MX / SPF / DKIM / DMARC），并将 `js/main.js` 与 `index.html` 中暂留的 `sales@u1958.com` 切换为新域名邮箱，同时确认 WhatsApp 与 Formspree / Basin Webhook 配置。
 - [ ] **首页简洁化改版（进行中，边上线边迭代）**：用户反馈现版首页“太杂乱”，与品牌合作应以简洁为主。已出两轮设计方向供选择：第一轮 A 极简奢华 / B 深靛电影感 / C 清爽商务；用户偏好**商务感**但对 C 不满意，第二轮 D 国际大厂风 / E 瑞士网格风 / F 温暖高级风。评审页面：`https://lbowei.github.io/hongjue/designs/`（`designs/` 目录，`noindex`，示意图中的数据/品牌名为 AI 生成占位，正式版须替换为真实素材与核实数据）。**等待用户选定方向**后重建首页。
 - [ ] **详细内容迁移到二级页面**：设备清单、洗水实验室、RFQ 估算器从首页移除，改为二级页面（如 `/factory`），首页保留入口（用户已确认）。

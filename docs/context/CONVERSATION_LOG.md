@@ -5,6 +5,19 @@
 
 ---
 
+## 2026-12-13 — 通过 `wrangler.jsonc` 声明式绑定 `www.hjdenim.com`
+
+- **关联变更**：更新 `wrangler.jsonc`（在 `routes` 中显式配置 `hjdenim.com` 与 `www.hjdenim.com` 的 `custom_domain: true`）并同步更新 `docs/context/`。
+- **对话摘要与新增 Context**：
+  - 用户在 Cloudflare 控制台尝试手动添加 `www.hjdenim.com` 时触发了 Cloudflare 新版 UI 的已知缺陷（对已激活 Zone 的子域名误报 `No zones match www.hjdenim.com` 并提示 `Onboard domain`）。
+  - 提示用户切勿点击 `Onboard domain`，改为直接通过代码仓 `wrangler.jsonc` 声明式绑定 `hjdenim.com` 与 `www.hjdenim.com`，由 Cloudflare Workers Builds 自动下发并完成双域生效。
+- **新增 / 变更决策**：沿用 `D-007`（无新决策编号）。
+- **下一步计划**：
+  1. 验收 `https://www.hjdenim.com` 与 `https://hjdenim.com` 均正常返回 HTTPS 200；
+  2. 后续择机开通 `@hjdenim.com` 企业邮箱并推进 `D-006` 首页简洁商务化改版。
+
+---
+
 ## 2026-12-13 — `https://hjdenim.com` 正式上线并收敛公网发布范围
 
 - **关联变更**：新增 `wrangler.jsonc`（显式配置 Cloudflare Workers Static Assets）与 `.assetsignore`（屏蔽 `.git`、`.agents`、`designs`、`docs`、`AGENTS.md`、`README.md` 等内部文件不发布到 `hjdenim.com`）；更新 `docs/context/` 上下文文档。
